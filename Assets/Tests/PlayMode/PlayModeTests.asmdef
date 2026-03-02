@@ -1,0 +1,20 @@
+{
+    "name": "PoxAndCrown.Tests.PlayMode",
+    "rootNamespace": "PoxAndCrown.Tests.PlayMode",
+    "references": [
+        "PoxAndCrown.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}
+

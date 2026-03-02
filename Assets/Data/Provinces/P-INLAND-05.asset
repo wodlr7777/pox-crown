@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4c8c1704b997ab439f8d9a64ffa12e8, type: 3}
+  m_Name: P-INLAND-05
+  m_EditorClassIdentifier: PoxAndCrown.Runtime::PoxAndCrown.Runtime.Data.ProvinceDefinitionSO
+  _provinceId: P-INLAND-05
+  _displayName: "\uB0B4\uB959 \uC8FC 5"
+  _populationByStrata: a8160000100e0000280a000046050000
+  _urbanization: 50
+  _density: 40
+  _sanitation: 37
+  _tradeExposure: 27
+  _mobility: 42
+  _compliance: 45
+  _isolationBedsPer1k: 4
+  _careCapacityPer1k: 4
+  _burialCapacityPer1k: 3
+  _isPort: 0
+  _adjacentProvinceIds:
+  - P-INLAND-04
+  - P-INLAND-06

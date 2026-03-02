@@ -1,0 +1,22 @@
+{
+    "name": "PoxAndCrown.Tests.EditMode",
+    "rootNamespace": "PoxAndCrown.Tests.EditMode",
+    "references": [
+        "PoxAndCrown.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}
+

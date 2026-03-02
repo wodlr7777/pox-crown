@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c8313bc5834284bbd7b1406c344b20, type: 3}
+  m_Name: LAW_TRAVEL_PERMIT
+  m_EditorClassIdentifier: PoxAndCrown.Runtime::PoxAndCrown.Runtime.Data.LawDefinitionSO
+  _lawId: LAW_TRAVEL_PERMIT
+  _displayName: "\uC774\uB3D9 \uD5C8\uAC00\uC99D \uC81C\uB3C4"
+  _weeklyHdlCost:
+    H: 1
+    D: 1
+    L: 0
+  _ingressModifier: -6
+  _spreadModifier: -2
+  _complianceModifier: -1

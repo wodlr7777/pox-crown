@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4c8c1704b997ab439f8d9a64ffa12e8, type: 3}
+  m_Name: P-PORT-03
+  m_EditorClassIdentifier: PoxAndCrown.Runtime::PoxAndCrown.Runtime.Data.ProvinceDefinitionSO
+  _provinceId: P-PORT-03
+  _displayName: "\uD56D\uB9CC \uC8FC 3"
+  _populationByStrata: c8190000580c00003408000038040000
+  _urbanization: 68
+  _density: 66
+  _sanitation: 50
+  _tradeExposure: 83
+  _mobility: 68
+  _compliance: 60
+  _isolationBedsPer1k: 6
+  _careCapacityPer1k: 7
+  _burialCapacityPer1k: 6
+  _isPort: 1
+  _adjacentProvinceIds:
+  - P-PORT-02
+  - P-PORT-04
