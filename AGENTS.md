@@ -40,6 +40,7 @@ Unity Editor `6000.3.6f1` 사용을 기준으로 합니다 (`ProjectSettings/Pro
 ## 커밋 및 Pull Request 가이드라인
 - Conventional Commits를 사용하세요: `feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`
 - 커밋은 단일 목적 중심으로 유지하고, 관련 없는 변경을 섞지 않습니다.
+- 작업 완료 후 변경사항을 커밋하고 원격 저장소에 push하세요.
 - PR에는 변경 요약, 테스트 근거(명령어 + 결과), 씬/UI 변경 시 스크린샷 또는 영상을 포함하세요.
 - 이슈/작업 ID가 있으면 PR에 연결하세요.
 

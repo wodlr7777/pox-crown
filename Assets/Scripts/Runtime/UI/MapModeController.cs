@@ -14,15 +14,19 @@ namespace PoxAndCrown.Runtime.UI
 
         public MapMode CurrentMode => _currentMode;
 
+        public void SetMode(MapMode mode)
+        {
+            _currentMode = mode;
+        }
+
         public void SetRiskMode()
         {
-            _currentMode = MapMode.Risk;
+            SetMode(MapMode.Risk);
         }
 
         public void SetCapacityMode()
         {
-            _currentMode = MapMode.Capacity;
+            SetMode(MapMode.Capacity);
         }
     }
 }
-

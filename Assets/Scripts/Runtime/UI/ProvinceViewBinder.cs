@@ -23,15 +23,34 @@ namespace PoxAndCrown.Runtime.UI
                 return;
             }
 
+            float score = GetModeScore(state, mode);
+
             switch (mode)
             {
                 case MapMode.Risk:
-                    _renderer.color = Color.Lerp(Color.green, Color.red, state.InfectionPressure / 100f);
+                    _renderer.color = Color.Lerp(Color.green, Color.red, score);
                     break;
                 case MapMode.Capacity:
-                    float capacity = CalculateCapacityScore(state);
-                    _renderer.color = Color.Lerp(Color.red, Color.cyan, capacity);
+                    _renderer.color = Color.Lerp(Color.red, Color.cyan, score);
                     break;
+            }
+        }
+
+        public static float GetModeScore(ProvinceState state, MapMode mode)
+        {
+            if (state == null)
+            {
+                return 0f;
+            }
+
+            switch (mode)
+            {
+                case MapMode.Risk:
+                    return Mathf.Clamp01(state.InfectionPressure / 100f);
+                case MapMode.Capacity:
+                    return CalculateCapacityScore(state);
+                default:
+                    return 0f;
             }
         }
 

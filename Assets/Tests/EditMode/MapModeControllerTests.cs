@@ -12,9 +12,9 @@ namespace PoxAndCrown.Tests.EditMode
             GameObject root = new GameObject("MapModeControllerTests");
             MapModeController controller = root.AddComponent<MapModeController>();
 
-            controller.SetMode(MapMode.EconomicDamage);
+            controller.SetMode(MapMode.Capacity);
 
-            Assert.AreEqual(MapMode.EconomicDamage, controller.CurrentMode);
+            Assert.AreEqual(MapMode.Capacity, controller.CurrentMode);
             Object.DestroyImmediate(root);
         }
 

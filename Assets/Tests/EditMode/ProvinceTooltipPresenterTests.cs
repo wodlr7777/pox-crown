@@ -9,7 +9,7 @@ namespace PoxAndCrown.Tests.EditMode
     public class ProvinceTooltipPresenterTests
     {
         [Test]
-        public void BuildTooltip_ModeSummaryAndContributors_IncludesExpectedSections()
+        public void BuildTooltip_TopContributors_IncludesExpectedSections()
         {
             GameObject root = new GameObject("ProvinceTooltipPresenterTests");
             ProvinceTooltipPresenter presenter = root.AddComponent<ProvinceTooltipPresenter>();
@@ -27,12 +27,11 @@ namespace PoxAndCrown.Tests.EditMode
                 }
             };
 
-            string tooltip = presenter.BuildTooltip(province, MapMode.EconomicDamage, 2);
+            string tooltip = presenter.BuildTooltip(province, 2);
 
-            Assert.That(tooltip, Does.Contain("모드: 경제 타격"));
-            Assert.That(tooltip, Does.Contain("모드 점수:"));
             Assert.That(tooltip, Does.Contain("위험 기여도 총합:"));
             Assert.That(tooltip, Does.Contain("무역:"));
+            Assert.That(tooltip, Does.Contain("밀도:"));
             Object.DestroyImmediate(root);
         }
     }

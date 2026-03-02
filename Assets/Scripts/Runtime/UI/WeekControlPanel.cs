@@ -1,5 +1,6 @@
 using PoxAndCrown.Runtime.Domain;
 using PoxAndCrown.Runtime.Simulation;
+using System;
 using UnityEngine;
 
 namespace PoxAndCrown.Runtime.UI
@@ -44,7 +45,14 @@ namespace PoxAndCrown.Runtime.UI
                 return false;
             }
 
-            return _pipeline.ResolvePendingEventChoice(_state, choiceId);
+            try
+            {
+                return _pipeline.ResolvePendingEventChoice(_state, choiceId);
+            }
+            catch (InvalidOperationException)
+            {
+                return false;
+            }
         }
     }
 }

@@ -11,7 +11,7 @@ namespace PoxAndCrown.Runtime.UI
         {
             RiskContributionSummary summary = RiskContributionCalculator.GetTopContributors(state, topN);
             StringBuilder builder = new StringBuilder();
-            builder.AppendLine($"총합: {summary.Total:0.0}");
+            builder.AppendLine($"위험 기여도 총합: {summary.Total:0.0}");
 
             for (int i = 0; i < summary.Items.Count; i++)
             {
@@ -22,4 +22,3 @@ namespace PoxAndCrown.Runtime.UI
         }
     }
 }
-
