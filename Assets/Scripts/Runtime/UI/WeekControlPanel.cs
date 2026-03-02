@@ -11,6 +11,10 @@ namespace PoxAndCrown.Runtime.UI
         private WeeklyTickPipeline _pipeline;
         private GameState _state;
 
+        public bool IsInitialized => _pipeline != null && _state != null;
+
+        public GameState CurrentState => _state;
+
         public void Initialize(WeeklyTickPipeline pipeline, GameState state)
         {
             _pipeline = pipeline;

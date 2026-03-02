@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.3318593">
+  <test-suite type="TestSuite" id="1012" name="Pox &amp; Crown" fullname="Pox &amp; Crown" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.331859" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="PoxAndCrown.Tests.PlayMode.dll" fullname="C:/Users/j/Pox &amp; Crown/Library/ScriptAssemblies/PoxAndCrown.Tests.PlayMode.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.327550" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48900" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1006" name="PoxAndCrown" fullname="PoxAndCrown" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.327120" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="PoxAndCrown.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.326870" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1008" name="PlayMode" fullname="PoxAndCrown.Tests.PlayMode" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.326601" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="SampleSceneRuntimeFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.318266" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" methodname="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="276054562" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.311985" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1003" name="VerticalSliceFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-03-02 11:59:17Z" end-time="2026-03-02 11:59:17Z" duration="0.007586" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1004" name="Tick_ThreeWeeks_StateAndPhaseChanged" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests.Tick_ThreeWeeks_StateAndPhaseChanged" methodname="Tick_ThreeWeeks_StateAndPhaseChanged" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" seed="1740972258" result="Passed" start-time="2026-03-02 11:59:17Z" end-time="2026-03-02 11:59:17Z" duration="0.004707" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/j/AppData/LocalLow/DefaultCompany/Pox & Crown\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

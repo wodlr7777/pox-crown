@@ -40,7 +40,29 @@
   - 진단 패턴 기반 트러블슈팅 추가
 
 ## 남은 TODO
-- [ ] `.\tools\Run-UnityTests.ps1 -PreflightOnly` 실행 후 차단 코드(`UNITY_PROCESS_ACTIVE`/`PROJECT_LOCKED`/`LOCALLOW_NOT_WRITABLE`/`LICENSING_MULTI_INSTANCE`) 확인
-- [ ] preflight 차단 원인 해소 후 `.\tools\Run-UnityTests.ps1 -Mode Both` 재실행
-- [ ] `TestResults/editmode.xml`, `TestResults/playmode.xml` 생성 및 `total>=1`, `failed=0` 확인
-- [ ] 최신 실행 결과(명령/종료코드/요약)를 본 문서에 추가 반영
+- [x] `.\tools\Run-UnityTests.ps1 -PreflightOnly` 실행 후 차단 코드(`UNITY_PROCESS_ACTIVE`/`PROJECT_LOCKED`/`LOCALLOW_NOT_WRITABLE`/`LICENSING_MULTI_INSTANCE`) 확인
+- [x] preflight 차단 원인 해소 후 `.\tools\Run-UnityTests.ps1 -Mode Both` 재실행
+- [x] `TestResults/editmode.xml`, `TestResults/playmode.xml` 생성 및 `total>=1`, `failed=0` 확인
+- [x] 최신 실행 결과(명령/종료코드/요약)를 본 문서에 추가 반영
+
+## 최신 실행 결과
+- 환경 점검(초기, 실패):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -PreflightOnly -ProjectPath .`
+  - 종료코드: `1`
+  - 요약: `UNITY_PROCESS_ACTIVE`, `PROJECT_LOCKED`, `LOCALLOW_NOT_WRITABLE` 검출
+- 환경 점검(승격 실행, 재확인):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -PreflightOnly -ProjectPath .`
+  - 종료코드: `1`
+  - 요약: `UNITY_PROCESS_ACTIVE`, `PROJECT_LOCKED`만 검출(`LOCALLOW_NOT_WRITABLE` 미검출)
+- 블로커 해소 조치:
+  - Unity/Unity Hub/Unity.Licensing.Client 프로세스 종료
+  - `Temp/UnityLockfile` stale lock 제거
+- 환경 점검(최종, 성공):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -PreflightOnly -ProjectPath .`
+  - 종료코드: `0`
+  - 리포트: `TestResults/preflight-20260302-201951.json`
+- 통합 테스트(최종, 성공):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode Both -ProjectPath .`
+  - 종료코드: `0`
+  - EditMode: `total=13`, `failed=0`, `result=Passed` (`TestResults/editmode.xml`)
+  - PlayMode: `total=1`, `failed=0`, `result=Passed` (`TestResults/playmode.xml`)

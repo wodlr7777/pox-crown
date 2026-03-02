@@ -10,6 +10,12 @@ namespace PoxAndCrown.Runtime.UI
 
         public string ProvinceId => _provinceId;
 
+        public void InitializeBinding(string provinceId, SpriteRenderer spriteRenderer)
+        {
+            _provinceId = provinceId;
+            _renderer = spriteRenderer;
+        }
+
         public void Bind(ProvinceState state, MapMode mode)
         {
             if (_renderer == null || state == null)
