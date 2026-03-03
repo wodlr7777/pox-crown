@@ -109,7 +109,7 @@ namespace PoxAndCrown.Runtime.UI
 
             EnsureRuntimeComponents();
 
-            _weekControlPanel.Initialize(pipeline, state);
+            _weekControlPanel.Initialize(pipeline, state, _lawDefinitions);
             _mapView.Initialize(state.Provinces);
             _mapView.Refresh(_mapModeController.CurrentMode, state.Provinces);
             _hudPresenter.Initialize(_weekControlPanel, _mapModeController, _mapView, _tooltipPresenter);

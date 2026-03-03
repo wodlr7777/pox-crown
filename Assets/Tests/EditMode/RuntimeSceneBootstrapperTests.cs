@@ -32,6 +32,8 @@ namespace PoxAndCrown.Tests.EditMode
             Assert.IsTrue(bootstrapper.WeekControlPanel.IsInitialized);
             Assert.IsNotNull(bootstrapper.WeekControlPanel.CurrentState);
             Assert.AreEqual(2, bootstrapper.WeekControlPanel.CurrentState.Provinces.Count);
+            Assert.AreEqual(1, bootstrapper.WeekControlPanel.AvailableLaws.Count);
+            Assert.AreEqual("LAW_TEST", bootstrapper.WeekControlPanel.AvailableLaws[0].LawId);
             Assert.AreEqual(2, bootstrapper.MapView.BinderCount);
 
             Object.DestroyImmediate(runtimeRoot);

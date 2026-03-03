@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PoxAndCrown.Runtime.Data;
 using PoxAndCrown.Runtime.Domain;
 using PoxAndCrown.Runtime.Events;
 using UnityEngine;
@@ -35,13 +36,20 @@ namespace PoxAndCrown.Runtime.UI
         private Text _weekText;
         private Text _hdlText;
         private Text _eventText;
+        private Text _lawSelectionText;
+        private Text _activeLawsText;
         private Text _tooltipText;
         private Button _nextWeekButton;
         private RectTransform _choiceContainer;
         private Font _font;
         private bool _uiReady;
+        private int _selectedLawIndex;
 
         public string CurrentTooltipText => _tooltipText == null ? string.Empty : _tooltipText.text;
+
+        public string CurrentLawSelectionText => _lawSelectionText == null ? string.Empty : _lawSelectionText.text;
+
+        public string CurrentActiveLawsText => _activeLawsText == null ? string.Empty : _activeLawsText.text;
 
         public string CurrentTooltipProvinceId { get; private set; } = string.Empty;
 
@@ -95,7 +103,7 @@ namespace PoxAndCrown.Runtime.UI
             panelRect.anchorMax = new Vector2(0f, 1f);
             panelRect.pivot = new Vector2(0f, 1f);
             panelRect.anchoredPosition = new Vector2(12f, -12f);
-            panelRect.sizeDelta = new Vector2(430f, 640f);
+            panelRect.sizeDelta = new Vector2(430f, 900f);
 
             _weekText = CreateText("WeekText", panel.transform, new Vector2(10f, -10f), new Vector2(400f, 26f), 18);
             _hdlText = CreateText("HdlText", panel.transform, new Vector2(10f, -40f), new Vector2(400f, 26f), 16);
@@ -109,7 +117,19 @@ namespace PoxAndCrown.Runtime.UI
             CreateButton("순응/치안", panel.transform, new Vector2(290f, -165f), new Vector2(130f, 34f), OnComplianceOrderModeClicked);
             CreateButton("경제타격", panel.transform, new Vector2(10f, -205f), new Vector2(130f, 34f), OnEconomicImpactModeClicked);
 
-            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -250f), new Vector2(390f, 24f), 15);
+            _lawSelectionText = CreateText("LawSelectionText", panel.transform, new Vector2(10f, -250f), new Vector2(410f, 72f), 14);
+            _lawSelectionText.alignment = TextAnchor.UpperLeft;
+            _lawSelectionText.verticalOverflow = VerticalWrapMode.Truncate;
+
+            CreateButton("법안 이전", panel.transform, new Vector2(10f, -330f), new Vector2(130f, 32f), OnPrevLawClicked);
+            CreateButton("법안 다음", panel.transform, new Vector2(150f, -330f), new Vector2(130f, 32f), OnNextLawClicked);
+            CreateButton("법안 집행", panel.transform, new Vector2(290f, -330f), new Vector2(130f, 32f), OnActivateLawClicked);
+
+            _activeLawsText = CreateText("ActiveLawsText", panel.transform, new Vector2(10f, -370f), new Vector2(410f, 100f), 14);
+            _activeLawsText.alignment = TextAnchor.UpperLeft;
+            _activeLawsText.verticalOverflow = VerticalWrapMode.Truncate;
+
+            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -480f), new Vector2(390f, 24f), 15);
             choiceTitle.text = "이벤트 선택지";
 
             GameObject choiceContainerObject = CreateUiObject("ChoiceContainer", panel.transform);
@@ -117,10 +137,10 @@ namespace PoxAndCrown.Runtime.UI
             _choiceContainer.anchorMin = new Vector2(0f, 1f);
             _choiceContainer.anchorMax = new Vector2(0f, 1f);
             _choiceContainer.pivot = new Vector2(0f, 1f);
-            _choiceContainer.anchoredPosition = new Vector2(10f, -280f);
+            _choiceContainer.anchoredPosition = new Vector2(10f, -510f);
             _choiceContainer.sizeDelta = new Vector2(410f, 170f);
 
-            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -465f), new Vector2(410f, 165f), 14);
+            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -700f), new Vector2(410f, 165f), 14);
             _tooltipText.alignment = TextAnchor.UpperLeft;
             _tooltipText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _tooltipText.verticalOverflow = VerticalWrapMode.Truncate;
@@ -166,6 +186,7 @@ namespace PoxAndCrown.Runtime.UI
                 : "이벤트 대기: 없음";
             _nextWeekButton.interactable = !state.EventState.IsAwaitingChoice;
 
+            RefreshLawSection(state);
             RefreshChoiceButtons(state.EventState.PendingChoices);
 
             MapMode currentMode = _mapModeController == null ? MapMode.Risk : _mapModeController.CurrentMode;
@@ -182,6 +203,43 @@ namespace PoxAndCrown.Runtime.UI
             CurrentTooltipProvinceId = targetProvince.ProvinceId;
             _tooltipText.text =
                 $"툴팁 대상: {targetProvince.DisplayName} ({targetProvince.ProvinceId})\n{_tooltipPresenter.BuildTooltip(targetProvince, 3)}";
+        }
+
+        private void RefreshLawSection(GameState state)
+        {
+            if (_weekControlPanel == null || _lawSelectionText == null || _activeLawsText == null || state == null)
+            {
+                return;
+            }
+
+            IReadOnlyList<LawDefinitionSO> laws = _weekControlPanel.AvailableLaws;
+            if (laws == null || laws.Count == 0)
+            {
+                _selectedLawIndex = 0;
+                _lawSelectionText.text = "법안 선택: 사용 가능한 법안이 없습니다.";
+                _activeLawsText.text = "활성 법안: 없음";
+                return;
+            }
+
+            if (_selectedLawIndex < 0 || _selectedLawIndex >= laws.Count)
+            {
+                _selectedLawIndex = 0;
+            }
+
+            LawDefinitionSO selectedLaw = laws[_selectedLawIndex];
+            if (selectedLaw == null)
+            {
+                _lawSelectionText.text = "법안 선택: 데이터가 비어 있습니다.";
+                _activeLawsText.text = BuildActiveLawsText(state);
+                return;
+            }
+
+            string isActiveText = IsLawActive(state, selectedLaw.LawId) ? "활성" : "비활성";
+            _lawSelectionText.text =
+                $"법안 선택 [{_selectedLawIndex + 1}/{laws.Count}]: {selectedLaw.DisplayName} ({selectedLaw.LawId})\n" +
+                $"주간 소모 H/D/L: {selectedLaw.WeeklyHdlCost.H}/{selectedLaw.WeeklyHdlCost.D}/{selectedLaw.WeeklyHdlCost.L}\n" +
+                $"효과 유입/확산/순응: {selectedLaw.IngressModifier}/{selectedLaw.SpreadModifier}/{selectedLaw.ComplianceModifier} | 상태: {isActiveText}";
+            _activeLawsText.text = BuildActiveLawsText(state);
         }
 
         private void RefreshChoiceButtons(IReadOnlyList<EventChoiceDefinition> pendingChoices)
@@ -275,6 +333,58 @@ namespace PoxAndCrown.Runtime.UI
             RefreshView();
         }
 
+        private void OnPrevLawClicked()
+        {
+            IReadOnlyList<LawDefinitionSO> laws = _weekControlPanel == null ? null : _weekControlPanel.AvailableLaws;
+            if (laws == null || laws.Count == 0)
+            {
+                return;
+            }
+
+            _selectedLawIndex = (_selectedLawIndex - 1 + laws.Count) % laws.Count;
+            RefreshView();
+        }
+
+        private void OnNextLawClicked()
+        {
+            IReadOnlyList<LawDefinitionSO> laws = _weekControlPanel == null ? null : _weekControlPanel.AvailableLaws;
+            if (laws == null || laws.Count == 0)
+            {
+                return;
+            }
+
+            _selectedLawIndex = (_selectedLawIndex + 1) % laws.Count;
+            RefreshView();
+        }
+
+        private void OnActivateLawClicked()
+        {
+            if (_weekControlPanel == null)
+            {
+                return;
+            }
+
+            IReadOnlyList<LawDefinitionSO> laws = _weekControlPanel.AvailableLaws;
+            if (laws == null || laws.Count == 0)
+            {
+                return;
+            }
+
+            if (_selectedLawIndex < 0 || _selectedLawIndex >= laws.Count)
+            {
+                _selectedLawIndex = 0;
+            }
+
+            LawDefinitionSO law = laws[_selectedLawIndex];
+            if (law == null)
+            {
+                return;
+            }
+
+            _weekControlPanel.ActivateLaw(law.LawId);
+            RefreshView();
+        }
+
         private ChoiceButtonEntry CreateButton(
             string label,
             Transform parent,
@@ -359,6 +469,53 @@ namespace PoxAndCrown.Runtime.UI
         public void RefreshForTests()
         {
             RefreshView();
+        }
+
+        private static bool IsLawActive(GameState state, string lawId)
+        {
+            if (state == null || string.IsNullOrWhiteSpace(lawId))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < state.LawState.ActiveLaws.Count; i++)
+            {
+                LawDefinitionSO activeLaw = state.LawState.ActiveLaws[i];
+                if (activeLaw == null)
+                {
+                    continue;
+                }
+
+                if (string.Equals(activeLaw.LawId, lawId, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static string BuildActiveLawsText(GameState state)
+        {
+            if (state == null || state.LawState.ActiveLaws.Count == 0)
+            {
+                return "활성 법안: 없음";
+            }
+
+            List<string> lines = new List<string>();
+            lines.Add("활성 법안:");
+            for (int i = 0; i < state.LawState.ActiveLaws.Count; i++)
+            {
+                LawDefinitionSO law = state.LawState.ActiveLaws[i];
+                if (law == null)
+                {
+                    continue;
+                }
+
+                lines.Add($"- {law.DisplayName} ({law.LawId})");
+            }
+
+            return string.Join("\n", lines);
         }
 
         private ProvinceState ResolveTooltipTargetProvince(GameState state)
