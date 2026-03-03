@@ -41,6 +41,10 @@ namespace PoxAndCrown.Runtime.UI
         private Font _font;
         private bool _uiReady;
 
+        public string CurrentTooltipText => _tooltipText == null ? string.Empty : _tooltipText.text;
+
+        public string CurrentTooltipProvinceId { get; private set; } = string.Empty;
+
         public void Initialize(
             WeekControlPanel weekControlPanel,
             MapModeController mapModeController,
@@ -91,17 +95,21 @@ namespace PoxAndCrown.Runtime.UI
             panelRect.anchorMax = new Vector2(0f, 1f);
             panelRect.pivot = new Vector2(0f, 1f);
             panelRect.anchoredPosition = new Vector2(12f, -12f);
-            panelRect.sizeDelta = new Vector2(430f, 560f);
+            panelRect.sizeDelta = new Vector2(430f, 640f);
 
             _weekText = CreateText("WeekText", panel.transform, new Vector2(10f, -10f), new Vector2(400f, 26f), 18);
             _hdlText = CreateText("HdlText", panel.transform, new Vector2(10f, -40f), new Vector2(400f, 26f), 16);
             _eventText = CreateText("EventText", panel.transform, new Vector2(10f, -70f), new Vector2(400f, 50f), 15);
 
             _nextWeekButton = CreateButton("다음 주 진행", panel.transform, new Vector2(10f, -125f), new Vector2(130f, 34f), OnNextWeekClicked).Button;
-            CreateButton("위험도 모드", panel.transform, new Vector2(150f, -125f), new Vector2(130f, 34f), OnRiskModeClicked);
-            CreateButton("수용력 모드", panel.transform, new Vector2(290f, -125f), new Vector2(130f, 34f), OnCapacityModeClicked);
+            CreateButton("위험도", panel.transform, new Vector2(150f, -125f), new Vector2(130f, 34f), OnRiskModeClicked);
+            CreateButton("수용력", panel.transform, new Vector2(290f, -125f), new Vector2(130f, 34f), OnCapacityModeClicked);
+            CreateButton("추정감염", panel.transform, new Vector2(10f, -165f), new Vector2(130f, 34f), OnEstimatedCasesModeClicked);
+            CreateButton("전염경로", panel.transform, new Vector2(150f, -165f), new Vector2(130f, 34f), OnTransmissionRouteModeClicked);
+            CreateButton("순응/치안", panel.transform, new Vector2(290f, -165f), new Vector2(130f, 34f), OnComplianceOrderModeClicked);
+            CreateButton("경제타격", panel.transform, new Vector2(10f, -205f), new Vector2(130f, 34f), OnEconomicImpactModeClicked);
 
-            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -175f), new Vector2(390f, 24f), 15);
+            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -250f), new Vector2(390f, 24f), 15);
             choiceTitle.text = "이벤트 선택지";
 
             GameObject choiceContainerObject = CreateUiObject("ChoiceContainer", panel.transform);
@@ -109,10 +117,10 @@ namespace PoxAndCrown.Runtime.UI
             _choiceContainer.anchorMin = new Vector2(0f, 1f);
             _choiceContainer.anchorMax = new Vector2(0f, 1f);
             _choiceContainer.pivot = new Vector2(0f, 1f);
-            _choiceContainer.anchoredPosition = new Vector2(10f, -205f);
+            _choiceContainer.anchoredPosition = new Vector2(10f, -280f);
             _choiceContainer.sizeDelta = new Vector2(410f, 170f);
 
-            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -385f), new Vector2(410f, 165f), 14);
+            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -465f), new Vector2(410f, 165f), 14);
             _tooltipText.alignment = TextAnchor.UpperLeft;
             _tooltipText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _tooltipText.verticalOverflow = VerticalWrapMode.Truncate;
@@ -160,15 +168,18 @@ namespace PoxAndCrown.Runtime.UI
 
             RefreshChoiceButtons(state.EventState.PendingChoices);
 
-            _mapView?.Refresh(_mapModeController.CurrentMode, state.Provinces);
+            MapMode currentMode = _mapModeController == null ? MapMode.Risk : _mapModeController.CurrentMode;
+            _mapView?.Refresh(currentMode, state.Provinces);
 
-            ProvinceState targetProvince = FindHighestRiskProvince(state);
+            ProvinceState targetProvince = ResolveTooltipTargetProvince(state);
             if (targetProvince == null || _tooltipPresenter == null)
             {
                 _tooltipText.text = "툴팁: 표시할 지역이 없습니다.";
+                CurrentTooltipProvinceId = string.Empty;
                 return;
             }
 
+            CurrentTooltipProvinceId = targetProvince.ProvinceId;
             _tooltipText.text =
                 $"툴팁 대상: {targetProvince.DisplayName} ({targetProvince.ProvinceId})\n{_tooltipPresenter.BuildTooltip(targetProvince, 3)}";
         }
@@ -226,6 +237,30 @@ namespace PoxAndCrown.Runtime.UI
         private void OnCapacityModeClicked()
         {
             _mapModeController?.SetCapacityMode();
+            RefreshView();
+        }
+
+        private void OnEstimatedCasesModeClicked()
+        {
+            _mapModeController?.SetEstimatedCasesMode();
+            RefreshView();
+        }
+
+        private void OnTransmissionRouteModeClicked()
+        {
+            _mapModeController?.SetTransmissionRouteMode();
+            RefreshView();
+        }
+
+        private void OnComplianceOrderModeClicked()
+        {
+            _mapModeController?.SetComplianceOrderMode();
+            RefreshView();
+        }
+
+        private void OnEconomicImpactModeClicked()
+        {
+            _mapModeController?.SetEconomicImpactMode();
             RefreshView();
         }
 
@@ -321,10 +356,17 @@ namespace PoxAndCrown.Runtime.UI
             return gameObject;
         }
 
-        private static ProvinceState FindHighestRiskProvince(GameState state)
+        public void RefreshForTests()
         {
-            ProvinceState selected = null;
-            int maxRisk = int.MinValue;
+            RefreshView();
+        }
+
+        private ProvinceState ResolveTooltipTargetProvince(GameState state)
+        {
+            if (_mapView == null || state == null || state.Provinces == null || state.Provinces.Count == 0)
+            {
+                return null;
+            }
 
             for (int i = 0; i < state.Provinces.Count; i++)
             {
@@ -334,14 +376,25 @@ namespace PoxAndCrown.Runtime.UI
                     continue;
                 }
 
-                if (province.InfectionPressure > maxRisk)
+                if (string.Equals(province.ProvinceId, _mapView.SelectedProvinceId, StringComparison.Ordinal))
                 {
-                    maxRisk = province.InfectionPressure;
-                    selected = province;
+                    return province;
                 }
             }
 
-            return selected;
+            for (int i = 0; i < state.Provinces.Count; i++)
+            {
+                ProvinceState province = state.Provinces[i];
+                if (province == null || string.IsNullOrWhiteSpace(province.ProvinceId))
+                {
+                    continue;
+                }
+
+                _mapView.TrySelectProvince(province.ProvinceId);
+                return province;
+            }
+
+            return null;
         }
     }
 }

@@ -40,7 +40,11 @@ namespace PoxAndCrown.Runtime.UI
 
         public WeekControlPanel WeekControlPanel => _weekControlPanel;
 
+        public MapModeController MapModeController => _mapModeController;
+
         public RuntimeProvinceMapView MapView => _mapView;
+
+        public RuntimeHudPresenter HudPresenter => _hudPresenter;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegisterSampleSceneHook()

@@ -18,10 +18,13 @@ namespace PoxAndCrown.Runtime.UI
 
         public int BinderCount => _binders.Count;
 
+        public string SelectedProvinceId { get; private set; } = string.Empty;
+
         public void Initialize(IReadOnlyList<ProvinceState> provinces)
         {
             _binders.Clear();
             ClearSpawnedNodes();
+            SelectedProvinceId = string.Empty;
 
             if (provinces == null || provinces.Count == 0)
             {
@@ -38,6 +41,7 @@ namespace PoxAndCrown.Runtime.UI
             }
 
             int columnCount = Mathf.Max(1, _columns);
+            string firstProvinceId = string.Empty;
             for (int i = 0; i < provinces.Count; i++)
             {
                 ProvinceState province = provinces[i];
@@ -61,12 +65,24 @@ namespace PoxAndCrown.Runtime.UI
                 renderer.sprite = _defaultSprite;
                 renderer.color = Color.gray;
                 renderer.sortingOrder = 10;
+                node.AddComponent<BoxCollider2D>();
 
                 ProvinceViewBinder binder = node.AddComponent<ProvinceViewBinder>();
                 binder.InitializeBinding(province.ProvinceId, renderer);
+                binder.ProvinceSelected += OnProvinceSelected;
 
                 _binders[province.ProvinceId] = binder;
                 _spawnedNodes.Add(node);
+
+                if (string.IsNullOrWhiteSpace(firstProvinceId))
+                {
+                    firstProvinceId = province.ProvinceId;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(firstProvinceId))
+            {
+                SelectedProvinceId = firstProvinceId;
             }
         }
 
@@ -92,8 +108,32 @@ namespace PoxAndCrown.Runtime.UI
             }
         }
 
+        public bool TrySelectProvince(string provinceId)
+        {
+            if (string.IsNullOrWhiteSpace(provinceId))
+            {
+                return false;
+            }
+
+            if (!_binders.ContainsKey(provinceId))
+            {
+                return false;
+            }
+
+            SelectedProvinceId = provinceId;
+            return true;
+        }
+
         private void ClearSpawnedNodes()
         {
+            foreach (KeyValuePair<string, ProvinceViewBinder> pair in _binders)
+            {
+                if (pair.Value != null)
+                {
+                    pair.Value.ProvinceSelected -= OnProvinceSelected;
+                }
+            }
+
             for (int i = 0; i < _spawnedNodes.Count; i++)
             {
                 if (_spawnedNodes[i] == null)
@@ -112,6 +152,12 @@ namespace PoxAndCrown.Runtime.UI
             }
 
             _spawnedNodes.Clear();
+            SelectedProvinceId = string.Empty;
+        }
+
+        private void OnProvinceSelected(string provinceId)
+        {
+            TrySelectProvince(provinceId);
         }
     }
 }

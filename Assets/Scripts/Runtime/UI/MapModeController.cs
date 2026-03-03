@@ -5,7 +5,11 @@ namespace PoxAndCrown.Runtime.UI
     public enum MapMode
     {
         Risk = 0,
-        Capacity = 1
+        Capacity = 1,
+        EstimatedCases = 2,
+        TransmissionRoute = 3,
+        ComplianceOrder = 4,
+        EconomicImpact = 5
     }
 
     public class MapModeController : MonoBehaviour
@@ -27,6 +31,26 @@ namespace PoxAndCrown.Runtime.UI
         public void SetCapacityMode()
         {
             SetMode(MapMode.Capacity);
+        }
+
+        public void SetEstimatedCasesMode()
+        {
+            SetMode(MapMode.EstimatedCases);
+        }
+
+        public void SetTransmissionRouteMode()
+        {
+            SetMode(MapMode.TransmissionRoute);
+        }
+
+        public void SetComplianceOrderMode()
+        {
+            SetMode(MapMode.ComplianceOrder);
+        }
+
+        public void SetEconomicImpactMode()
+        {
+            SetMode(MapMode.EconomicImpact);
         }
     }
 }
