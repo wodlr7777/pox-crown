@@ -45,6 +45,46 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.AreEqual(3, state.Week);
             Assert.AreNotEqual(DiseasePhase.Suspected, province.Phase);
         }
+
+        [UnityTest]
+        public IEnumerator Tick_AfterChainCompletion_DoesNotCreateNewPendingChoice()
+        {
+            ProvinceState province = new ProvinceState
+            {
+                ProvinceId = "P-PORT-01",
+                IsPort = true,
+                Phase = DiseasePhase.Outbreak,
+                InfectionPressure = 45,
+                TradeExposure = 50f,
+                Mobility = 50f,
+                Density = 60f,
+                Compliance = 60f,
+                Sanitation = 30f,
+                CareCapacityPer1k = 3
+            };
+
+            GameState state = new GameState(new List<ProvinceState> { province }, new HdlLedger(20, 20, 20));
+            EventEngine engine = EventEngine.CreateForTests(EventCardDefinitionSO.CreateLinearChainForTests("PORT_CHAIN_A", 2));
+            WeeklyTickPipeline pipeline = WeeklyTickPipeline.CreateDefault(engine);
+
+            pipeline.Tick(state, 31);
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.IsTrue(pipeline.ResolvePendingEventChoice(state, "A"));
+
+            pipeline.Tick(state, 32);
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.IsTrue(pipeline.ResolvePendingEventChoice(state, "A"));
+
+            int resolvedCountBefore = state.EventState.ResolvedCardIds.Count;
+            pipeline.Tick(state, 33);
+
+            yield return null;
+
+            Assert.AreEqual(3, state.Week);
+            Assert.IsFalse(state.EventState.IsAwaitingChoice);
+            Assert.IsNull(state.EventState.PendingCardId);
+            Assert.AreEqual(resolvedCountBefore, state.EventState.ResolvedCardIds.Count);
+        }
     }
 }
 

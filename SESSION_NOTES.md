@@ -66,3 +66,37 @@
   - 종료코드: `0`
   - EditMode: `total=13`, `failed=0`, `result=Passed` (`TestResults/editmode.xml`)
   - PlayMode: `total=1`, `failed=0`, `result=Passed` (`TestResults/playmode.xml`)
+
+## 2026-03-03 이벤트 선택 흐름 안정화
+
+### Blueprint Refs
+- `BP-2.5`
+- `BP-5.2`
+- `BP-6.2`
+- `BP-6.4`
+- `BP-8.1`
+- `BP-8.2`
+
+### 변경 요약
+- PORT 체인 완료 상태를 런타임에서 추적하도록 `EventRuntimeState` 계약을 확장했습니다.
+- 체인 마지막 카드 선택 완료 시 체인을 완료 처리하고, 완료된 `PORT_CHAIN_A`는 재발동하지 않도록 `EventEngine`을 수정했습니다.
+- 회귀 방지를 위해 EditMode 2건, PlayMode 1건 테스트를 추가했습니다.
+- 계획/검증 문서를 `docs/plans/2026-03-03-event-choice-stability.md`로 기록했습니다.
+
+### 테스트 실행 결과
+- 사전 점검 차단(초기):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode EditMode -ProjectPath .`
+  - 종료코드: `1`
+  - 요약: `UNITY_PROCESS_ACTIVE`, `PROJECT_LOCKED` 검출
+- 블로커 해소:
+  - Unity 프로세스 종료
+  - `Temp/UnityLockfile` 제거
+- EditMode(최종, 성공):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode EditMode -ProjectPath .`
+  - 종료코드: `0`
+  - 결과: `total=31`, `failed=0`, `result=Passed` (`TestResults/editmode.xml`)
+- 통합 Both(최종, 성공):
+  - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode Both -ProjectPath .`
+  - 종료코드: `0`
+  - EditMode: `total=31`, `failed=0`, `result=Passed` (`TestResults/editmode.xml`)
+  - PlayMode: `total=3`, `failed=0`, `result=Passed` (`TestResults/playmode.xml`)

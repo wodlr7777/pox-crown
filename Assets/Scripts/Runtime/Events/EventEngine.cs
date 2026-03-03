@@ -8,6 +8,8 @@ namespace PoxAndCrown.Runtime.Events
 {
     public class EventEngine
     {
+        private const string PortChainId = "PORT_CHAIN_A";
+
         private readonly Dictionary<string, EventCardDefinitionSO> _cardsById;
         private readonly Dictionary<string, string> _rootCardByChain;
 
@@ -114,9 +116,14 @@ namespace PoxAndCrown.Runtime.Events
 
             state.EventState.ResolvedCardIds.Add(currentCard.CardId);
             state.EventState.ClearPending();
-            state.EventState.ActiveCardId = string.IsNullOrWhiteSpace(selectedChoice.NextCardId)
-                ? null
-                : selectedChoice.NextCardId;
+
+            bool isTerminalChoice = string.IsNullOrWhiteSpace(selectedChoice.NextCardId);
+            if (isTerminalChoice)
+            {
+                state.EventState.MarkChainCompleted(currentCard.ChainId);
+            }
+
+            state.EventState.ActiveCardId = isTerminalChoice ? null : selectedChoice.NextCardId;
 
             return true;
         }
@@ -139,7 +146,12 @@ namespace PoxAndCrown.Runtime.Events
                 return;
             }
 
-            if (_rootCardByChain.TryGetValue("PORT_CHAIN_A", out string rootCardId))
+            if (state.EventState.IsChainCompleted(PortChainId))
+            {
+                return;
+            }
+
+            if (_rootCardByChain.TryGetValue(PortChainId, out string rootCardId))
             {
                 state.EventState.ActiveCardId = rootCardId;
             }

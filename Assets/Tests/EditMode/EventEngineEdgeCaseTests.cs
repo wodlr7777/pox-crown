@@ -53,6 +53,26 @@ namespace PoxAndCrown.Tests.EditMode
             Assert.AreEqual(0, state.EventState.PendingChoices.Count);
         }
 
+        [Test]
+        public void TryStartWeekEvent_CompletedPortChain_DoesNotActivateRoot()
+        {
+            GameState state = CreateState(DiseasePhase.Outbreak, 60);
+            EventEngine engine = EventEngine.CreateForTests(EventCardDefinitionSO.CreateLinearChainForTests("PORT_CHAIN_A", 2));
+
+            engine.TryStartWeekEvent(state, new SeededRandom(201));
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.IsTrue(engine.ApplyPlayerChoice(state, "A"));
+
+            engine.TryStartWeekEvent(state, new SeededRandom(202));
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.IsTrue(engine.ApplyPlayerChoice(state, "A"));
+
+            engine.TryStartWeekEvent(state, new SeededRandom(203));
+
+            Assert.IsFalse(state.EventState.IsAwaitingChoice);
+            Assert.IsNull(state.EventState.PendingCardId);
+        }
+
         private static GameState CreateState(DiseasePhase phase, int infectionPressure)
         {
             ProvinceState province = new ProvinceState

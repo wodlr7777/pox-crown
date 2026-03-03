@@ -16,10 +16,40 @@ namespace PoxAndCrown.Runtime.Domain
 
         public List<string> ResolvedCardIds { get; } = new List<string>();
 
+        public List<string> CompletedChainIds { get; } = new List<string>();
+
         public void ClearPending()
         {
             PendingCardId = null;
             PendingChoices.Clear();
+        }
+
+        public bool IsChainCompleted(string chainId)
+        {
+            if (string.IsNullOrWhiteSpace(chainId))
+            {
+                return false;
+            }
+
+            for (int i = 0; i < CompletedChainIds.Count; i++)
+            {
+                if (string.Equals(CompletedChainIds[i], chainId, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public void MarkChainCompleted(string chainId)
+        {
+            if (string.IsNullOrWhiteSpace(chainId) || IsChainCompleted(chainId))
+            {
+                return;
+            }
+
+            CompletedChainIds.Add(chainId);
         }
     }
 }
