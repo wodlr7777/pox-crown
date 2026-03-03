@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System;
 using PoxAndCrown.Runtime.Domain;
 
 namespace PoxAndCrown.Runtime.Simulation
@@ -42,6 +43,7 @@ namespace PoxAndCrown.Runtime.Simulation
             float total = province.RiskContributions.Values.Sum();
             List<RiskContributionItem> items = province.RiskContributions
                 .OrderByDescending(pair => System.Math.Abs(pair.Value))
+                .ThenBy(pair => pair.Key, StringComparer.Ordinal)
                 .Take(topN)
                 .Select(pair => new RiskContributionItem(pair.Key, pair.Value))
                 .ToList();
@@ -50,4 +52,3 @@ namespace PoxAndCrown.Runtime.Simulation
         }
     }
 }
-

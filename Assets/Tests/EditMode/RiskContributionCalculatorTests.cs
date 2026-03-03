@@ -27,6 +27,25 @@ namespace PoxAndCrown.Tests.EditMode
             Assert.AreEqual("무역", summary.Items[0].Name);
             Assert.AreEqual(55f, summary.Total, 0.001f);
         }
+
+        [Test]
+        public void GetTopContributors_AbsoluteTie_UsesNameOrdinalOrder()
+        {
+            ProvinceState province = new ProvinceState
+            {
+                RiskContributions = new Dictionary<string, float>
+                {
+                    { "Zeta", 10f },
+                    { "Alpha", -10f },
+                    { "Beta", 5f }
+                }
+            };
+
+            RiskContributionSummary summary = RiskContributionCalculator.GetTopContributors(province, 2);
+
+            Assert.AreEqual(2, summary.Items.Count);
+            Assert.AreEqual("Alpha", summary.Items[0].Name);
+            Assert.AreEqual("Zeta", summary.Items[1].Name);
+        }
     }
 }
-

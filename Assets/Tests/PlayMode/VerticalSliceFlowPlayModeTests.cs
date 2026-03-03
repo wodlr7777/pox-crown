@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using NUnit.Framework;
 using PoxAndCrown.Runtime.Data;
 using PoxAndCrown.Runtime.Domain;
 using PoxAndCrown.Runtime.Events;
 using PoxAndCrown.Runtime.Simulation;
+using System.Text;
 using UnityEngine.TestTools;
 
 namespace PoxAndCrown.Tests.PlayMode
@@ -84,6 +86,86 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.IsFalse(state.EventState.IsAwaitingChoice);
             Assert.IsNull(state.EventState.PendingCardId);
             Assert.AreEqual(resolvedCountBefore, state.EventState.ResolvedCardIds.Count);
+        }
+
+        [UnityTest]
+        public IEnumerator Tick_ReplaySameSeedSequence_MatchesDigest()
+        {
+            int[] seeds = { 71, 72, 73, 74 };
+            string[] choices = { "A", "A", "A", "A" };
+
+            string firstDigest = BuildDeterministicDigest(seeds, choices);
+            string secondDigest = BuildDeterministicDigest(seeds, choices);
+
+            yield return null;
+
+            Assert.AreEqual(firstDigest, secondDigest);
+        }
+
+        private static string BuildDeterministicDigest(IReadOnlyList<int> seeds, IReadOnlyList<string> choices)
+        {
+            ProvinceState province = new ProvinceState
+            {
+                ProvinceId = "P-PORT-01",
+                IsPort = true,
+                Phase = DiseasePhase.Outbreak,
+                InfectionPressure = 35,
+                TradeExposure = 50f,
+                Mobility = 50f,
+                Density = 60f,
+                Compliance = 60f,
+                Sanitation = 30f,
+                IsolationBedsPer1k = 3,
+                CareCapacityPer1k = 3,
+                BurialCapacityPer1k = 2
+            };
+
+            GameState state = new GameState(new List<ProvinceState> { province }, new HdlLedger(20, 20, 20));
+            EventEngine engine = EventEngine.CreateForTests(EventCardDefinitionSO.CreateLinearChainForTests("PORT_CHAIN_A", 3));
+            WeeklyTickPipeline pipeline = WeeklyTickPipeline.CreateDefault(engine);
+            int choiceCursor = 0;
+            StringBuilder builder = new StringBuilder();
+
+            for (int i = 0; i < seeds.Count; i++)
+            {
+                pipeline.Tick(state, seeds[i]);
+                ResolvePendingChoices(pipeline, state, choices, ref choiceCursor);
+                builder.AppendLine(BuildWeekDigest(state, province));
+            }
+
+            return builder.ToString();
+        }
+
+        private static void ResolvePendingChoices(
+            WeeklyTickPipeline pipeline,
+            GameState state,
+            IReadOnlyList<string> choices,
+            ref int choiceCursor)
+        {
+            while (state.EventState.IsAwaitingChoice)
+            {
+                string choiceId = choiceCursor < choices.Count
+                    ? choices[choiceCursor]
+                    : state.EventState.PendingChoices[0].ChoiceId;
+                Assert.IsTrue(pipeline.ResolvePendingEventChoice(state, choiceId));
+                choiceCursor += 1;
+            }
+        }
+
+        private static string BuildWeekDigest(GameState state, ProvinceState province)
+        {
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                "week={0}|pressure={1}|phase={2}|h={3}|d={4}|l={5}|resolved={6}|pending={7}|completed={8}",
+                state.Week,
+                province.InfectionPressure,
+                province.Phase,
+                state.Hdl.H,
+                state.Hdl.D,
+                state.Hdl.L,
+                state.EventState.ResolvedCardIds.Count,
+                state.EventState.PendingCardId ?? string.Empty,
+                state.EventState.CompletedChainIds.Count);
         }
     }
 }
