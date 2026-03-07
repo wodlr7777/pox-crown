@@ -17,23 +17,23 @@ MonoBehaviour:
   _isRoot: 1
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
+    Label: "봉쇄 우선"
     NextCardId: PORT_CHAIN_A_CARD_02
     Effects:
     - EffectType: 0
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -4
+      Value: -5
       Cost:
         H: 1
         D: 0
         L: 0
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_02
+    Label: "물류 우선"
+    NextCardId: PORT_CHAIN_A_CARD_03
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -1
+      Value: 4
       Cost:
         H: 0
         D: 1

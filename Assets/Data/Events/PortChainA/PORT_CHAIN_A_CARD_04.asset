@@ -17,23 +17,23 @@ MonoBehaviour:
   _isRoot: 0
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_05
+    Label: "군경 투입"
+    NextCardId: PORT_CHAIN_A_CARD_07
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
       Value: -4
       Cost:
-        H: 1
+        H: 0
         D: 0
-        L: 0
+        L: 1
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_05
+    Label: "길드 자치"
+    NextCardId: PORT_CHAIN_A_CARD_08
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -1
+      Value: 2
       Cost:
         H: 0
         D: 1

@@ -1,0 +1,13 @@
+﻿{
+    "Timestamp":  "2026-03-03T22:39:35.5762603+09:00",
+    "ProjectPath":  "C:\\Users\\j\\Pox \u0026 Crown",
+    "IsReady":  false,
+    "IssueCount":  1,
+    "Issues":  [
+                   {
+                       "Code":  "PROJECT_LOCKED",
+                       "Message":  "?꾨줈?앺듃 ?좉툑 ?뚯씪??議댁옱?⑸땲??",
+                       "Details":  "Path=C:\\Users\\j\\Pox \u0026 Crown\\Temp\\\\UnityLockfile; Length=0; LastWriteTime=2026-03-03T22:37:29"
+                   }
+               ]
+}

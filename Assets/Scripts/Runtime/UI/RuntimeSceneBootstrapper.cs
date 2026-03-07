@@ -46,6 +46,8 @@ namespace PoxAndCrown.Runtime.UI
 
         public RuntimeHudPresenter HudPresenter => _hudPresenter;
 
+        public IReadOnlyList<EventCardDefinitionSO> EventCards => _eventCards;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegisterSampleSceneHook()
         {

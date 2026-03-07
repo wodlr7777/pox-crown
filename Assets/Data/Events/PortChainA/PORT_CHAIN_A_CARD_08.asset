@@ -17,24 +17,24 @@ MonoBehaviour:
   _isRoot: 0
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_09
+    Label: "창고 봉쇄"
+    NextCardId: PORT_CHAIN_A_CARD_10
     Effects:
     - EffectType: 0
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -4
+      Value: -3
       Cost:
         H: 1
-        D: 0
-        L: 0
+        D: 1
+        L: 1
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_09
+    Label: "분산 적재"
+    NextCardId: PORT_CHAIN_A_CARD_10
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -1
+      Value: 6
       Cost:
         H: 0
-        D: 1
-        L: 0
+        D: 2
+        L: 1

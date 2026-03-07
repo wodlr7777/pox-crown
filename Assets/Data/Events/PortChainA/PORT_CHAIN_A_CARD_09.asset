@@ -17,18 +17,18 @@ MonoBehaviour:
   _isRoot: 0
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
+    Label: "선원 이동 차단"
     NextCardId: PORT_CHAIN_A_CARD_10
     Effects:
     - EffectType: 0
       TargetProvinceId: PORT_HIGHEST_RISK
       Value: -4
       Cost:
-        H: 1
+        H: 2
         D: 0
         L: 0
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
+    Label: "증명서 통행"
     NextCardId: PORT_CHAIN_A_CARD_10
     Effects:
     - EffectType: 0
@@ -37,4 +37,4 @@ MonoBehaviour:
       Cost:
         H: 0
         D: 1
-        L: 0
+        L: 1

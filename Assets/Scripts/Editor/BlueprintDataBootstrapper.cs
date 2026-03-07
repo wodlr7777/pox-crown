@@ -12,6 +12,61 @@ namespace PoxAndCrown.Editor
         private const string LawsPath = "Assets/Data/Laws";
         private const string EventsPath = "Assets/Data/Events/PortChainA";
         private const string ProvincesPath = "Assets/Data/Provinces";
+        private const string PortChainId = "PORT_CHAIN_A";
+
+        private static readonly IReadOnlyList<PortCardSpec> PortCardSpecs = new List<PortCardSpec>
+        {
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_01",
+                true,
+                new ChoiceSpec("A", "봉쇄 우선", "PORT_CHAIN_A_CARD_02", EventEffectType.AdjustInfectionPressure, -5, 1, 0, 0),
+                new ChoiceSpec("B", "물류 우선", "PORT_CHAIN_A_CARD_03", EventEffectType.AdjustCompliance, 4, 0, 1, 0)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_02",
+                false,
+                new ChoiceSpec("A", "선박 격리", "PORT_CHAIN_A_CARD_04", EventEffectType.AdjustInfectionPressure, -4, 1, 0, 1),
+                new ChoiceSpec("B", "검문 완화", "PORT_CHAIN_A_CARD_05", EventEffectType.AdjustCompliance, 3, 0, 1, 0)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_03",
+                false,
+                new ChoiceSpec("A", "항만 통제", "PORT_CHAIN_A_CARD_05", EventEffectType.AdjustInfectionPressure, -3, 1, 1, 0),
+                new ChoiceSpec("B", "상인 협의", "PORT_CHAIN_A_CARD_06", EventEffectType.AdjustInfectionPressure, -1, 0, 1, 0)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_04",
+                false,
+                new ChoiceSpec("A", "군경 투입", "PORT_CHAIN_A_CARD_07", EventEffectType.AdjustCompliance, -4, 0, 0, 1),
+                new ChoiceSpec("B", "길드 자치", "PORT_CHAIN_A_CARD_08", EventEffectType.AdjustCompliance, 2, 0, 1, 0)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_05",
+                false,
+                new ChoiceSpec("A", "검역선 확대", "PORT_CHAIN_A_CARD_08", EventEffectType.AdjustInfectionPressure, -4, 1, 1, 0),
+                new ChoiceSpec("B", "항구 분산", "PORT_CHAIN_A_CARD_09", EventEffectType.AdjustCompliance, 5, 0, 1, 1)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_06",
+                false,
+                new ChoiceSpec("A", "야간 통행 금지", "PORT_CHAIN_A_CARD_09", EventEffectType.AdjustInfectionPressure, -2, 1, 0, 0),
+                new ChoiceSpec("B", "시장 시간제", "PORT_CHAIN_A_CARD_07", EventEffectType.AdjustCompliance, 4, 0, 2, 0)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_07",
+                false,
+                new ChoiceSpec("A", "강제 격리", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustInfectionPressure, -5, 2, 0, 1),
+                new ChoiceSpec("B", "자율 신고", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustCompliance, 2, 0, 1, 1)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_08",
+                false,
+                new ChoiceSpec("A", "창고 봉쇄", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustInfectionPressure, -3, 1, 1, 1),
+                new ChoiceSpec("B", "분산 적재", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustCompliance, 6, 0, 2, 1)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_09",
+                false,
+                new ChoiceSpec("A", "선원 이동 차단", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustInfectionPressure, -4, 2, 0, 0),
+                new ChoiceSpec("B", "증명서 통행", "PORT_CHAIN_A_CARD_10", EventEffectType.AdjustInfectionPressure, -1, 0, 1, 1)),
+            new PortCardSpec(
+                "PORT_CHAIN_A_CARD_10",
+                false,
+                new ChoiceSpec("A", "전면 봉쇄", string.Empty, EventEffectType.AdjustInfectionPressure, -6, 2, 1, 1),
+                new ChoiceSpec("B", "단계 완화", string.Empty, EventEffectType.AdjustCompliance, 7, 0, 2, 2))
+        };
 
         [MenuItem("PoxAndCrown/데이터/BP-6 데이터 생성")]
         public static void GenerateBp6Data()
@@ -29,11 +84,9 @@ namespace PoxAndCrown.Editor
             CreateLaw("LAW_RELIEF_GRAIN", "구휼 곡물 배급", 0, 1, 1, 1, -1, 6);
             CreateLaw("LAW_GATHERING_BAN", "종교 집회 제한", 1, 0, 1, 0, -6, -3);
 
-            for (int i = 1; i <= 10; i++)
+            for (int i = 0; i < PortCardSpecs.Count; i++)
             {
-                string cardId = $"PORT_CHAIN_A_CARD_{i:D2}";
-                string nextCardId = i == 10 ? string.Empty : $"PORT_CHAIN_A_CARD_{i + 1:D2}";
-                CreatePortEventCard(cardId, i == 1, nextCardId);
+                CreatePortEventCard(PortCardSpecs[i]);
             }
 
             for (int i = 1; i <= 20; i++)
@@ -102,68 +155,39 @@ namespace PoxAndCrown.Editor
             EditorUtility.SetDirty(asset);
         }
 
-        private static void CreatePortEventCard(string cardId, bool isRoot, string nextCardId)
+        private static void CreatePortEventCard(PortCardSpec spec)
         {
-            string assetPath = $"{EventsPath}/{cardId}.asset";
+            string assetPath = $"{EventsPath}/{spec.CardId}.asset";
             EventCardDefinitionSO asset = LoadOrCreate<EventCardDefinitionSO>(assetPath);
             SerializedObject serialized = new SerializedObject(asset);
-            serialized.FindProperty("_cardId").stringValue = cardId;
-            serialized.FindProperty("_chainId").stringValue = "PORT_CHAIN_A";
-            serialized.FindProperty("_isRoot").boolValue = isRoot;
+            serialized.FindProperty("_cardId").stringValue = spec.CardId;
+            serialized.FindProperty("_chainId").stringValue = PortChainId;
+            serialized.FindProperty("_isRoot").boolValue = spec.IsRoot;
 
             SerializedProperty choices = serialized.FindProperty("_choices");
             choices.arraySize = 2;
-
-            SetChoice(
-                choices.GetArrayElementAtIndex(0),
-                "A",
-                "강경 대응",
-                nextCardId,
-                EventEffectType.AdjustInfectionPressure,
-                -4,
-                1,
-                0,
-                0);
-
-            SetChoice(
-                choices.GetArrayElementAtIndex(1),
-                "B",
-                "완화 대응",
-                nextCardId,
-                EventEffectType.AdjustInfectionPressure,
-                -1,
-                0,
-                1,
-                0);
+            SetChoice(choices.GetArrayElementAtIndex(0), spec.ChoiceA);
+            SetChoice(choices.GetArrayElementAtIndex(1), spec.ChoiceB);
 
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(asset);
         }
 
-        private static void SetChoice(
-            SerializedProperty choiceProperty,
-            string choiceId,
-            string label,
-            string nextCardId,
-            EventEffectType effectType,
-            int effectValue,
-            int hCost,
-            int dCost,
-            int lCost)
+        private static void SetChoice(SerializedProperty choiceProperty, ChoiceSpec spec)
         {
-            choiceProperty.FindPropertyRelative("ChoiceId").stringValue = choiceId;
-            choiceProperty.FindPropertyRelative("Label").stringValue = label;
-            choiceProperty.FindPropertyRelative("NextCardId").stringValue = nextCardId;
+            choiceProperty.FindPropertyRelative("ChoiceId").stringValue = spec.ChoiceId;
+            choiceProperty.FindPropertyRelative("Label").stringValue = spec.Label;
+            choiceProperty.FindPropertyRelative("NextCardId").stringValue = spec.NextCardId;
             SerializedProperty effects = choiceProperty.FindPropertyRelative("Effects");
             effects.arraySize = 1;
             SerializedProperty effect = effects.GetArrayElementAtIndex(0);
-            effect.FindPropertyRelative("EffectType").enumValueIndex = (int)effectType;
+            effect.FindPropertyRelative("EffectType").enumValueIndex = (int)spec.EffectType;
             effect.FindPropertyRelative("TargetProvinceId").stringValue = "PORT_HIGHEST_RISK";
-            effect.FindPropertyRelative("Value").intValue = effectValue;
+            effect.FindPropertyRelative("Value").intValue = spec.EffectValue;
             SerializedProperty cost = effect.FindPropertyRelative("Cost");
-            cost.FindPropertyRelative("H").intValue = hCost;
-            cost.FindPropertyRelative("D").intValue = dCost;
-            cost.FindPropertyRelative("L").intValue = lCost;
+            cost.FindPropertyRelative("H").intValue = spec.HCost;
+            cost.FindPropertyRelative("D").intValue = spec.DCost;
+            cost.FindPropertyRelative("L").intValue = spec.LCost;
         }
 
         private static void CreateProvince(
@@ -253,6 +277,64 @@ namespace PoxAndCrown.Editor
             }
 
             AssetDatabase.CreateFolder(parentPath, folderName);
+        }
+
+        private readonly struct PortCardSpec
+        {
+            public PortCardSpec(string cardId, bool isRoot, ChoiceSpec choiceA, ChoiceSpec choiceB)
+            {
+                CardId = cardId;
+                IsRoot = isRoot;
+                ChoiceA = choiceA;
+                ChoiceB = choiceB;
+            }
+
+            public string CardId { get; }
+
+            public bool IsRoot { get; }
+
+            public ChoiceSpec ChoiceA { get; }
+
+            public ChoiceSpec ChoiceB { get; }
+        }
+
+        private readonly struct ChoiceSpec
+        {
+            public ChoiceSpec(
+                string choiceId,
+                string label,
+                string nextCardId,
+                EventEffectType effectType,
+                int effectValue,
+                int hCost,
+                int dCost,
+                int lCost)
+            {
+                ChoiceId = choiceId;
+                Label = label;
+                NextCardId = nextCardId;
+                EffectType = effectType;
+                EffectValue = effectValue;
+                HCost = hCost;
+                DCost = dCost;
+                LCost = lCost;
+            }
+
+            public string ChoiceId { get; }
+
+            public string Label { get; }
+
+            public string NextCardId { get; }
+
+            public EventEffectType EffectType { get; }
+
+            public int EffectValue { get; }
+
+            public int HCost { get; }
+
+            public int DCost { get; }
+
+            public int LCost { get; }
         }
     }
 }

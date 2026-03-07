@@ -1,25 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.3318593">
-  <test-suite type="TestSuite" id="1012" name="Pox &amp; Crown" fullname="Pox &amp; Crown" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.331859" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.020893">
+  <test-suite type="TestSuite" id="1017" name="Pox &amp; Crown" fullname="Pox &amp; Crown" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.020893" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1005" name="PoxAndCrown.Tests.PlayMode.dll" fullname="C:/Users/j/Pox &amp; Crown/Library/ScriptAssemblies/PoxAndCrown.Tests.PlayMode.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.327550" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1010" name="PoxAndCrown.Tests.PlayMode.dll" fullname="C:/Users/j/Pox &amp; Crown/Library/ScriptAssemblies/PoxAndCrown.Tests.PlayMode.dll" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.015806" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="48900" />
+        <property name="_PID" value="35536" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="PlayMode" />
         <property name="EditorOnly" value="False" />
       </properties>
-      <test-suite type="TestSuite" id="1006" name="PoxAndCrown" fullname="PoxAndCrown" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.327120" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1011" name="PoxAndCrown" fullname="PoxAndCrown" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.015376" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1007" name="Tests" fullname="PoxAndCrown.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.326870" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1012" name="Tests" fullname="PoxAndCrown.Tests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.015104" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1008" name="PlayMode" fullname="PoxAndCrown.Tests.PlayMode" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.326601" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1013" name="PlayMode" fullname="PoxAndCrown.Tests.PlayMode" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.014818" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestFixture" id="1001" name="SampleSceneRuntimeFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.318266" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1001" name="SampleSceneRuntimeFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:38Z" duration="2.005595" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1002" name="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" methodname="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="276054562" result="Passed" start-time="2026-03-02 11:59:16Z" end-time="2026-03-02 11:59:17Z" duration="0.311985" asserts="0">
+              <test-case id="1004" name="SampleScene_ActivateLaw_UpdatesHdlAndHud" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_ActivateLaw_UpdatesHdlAndHud" methodname="SampleScene_ActivateLaw_UpdatesHdlAndHud" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="1180220778" result="Passed" start-time="2026-03-07 01:31:36Z" end-time="2026-03-07 01:31:37Z" duration="1.290258" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="SampleScene_ModeAndSelectionChange_UpdatesTooltipTarget" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_ModeAndSelectionChange_UpdatesTooltipTarget" methodname="SampleScene_ModeAndSelectionChange_UpdatesTooltipTarget" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="527096739" result="Passed" start-time="2026-03-07 01:31:37Z" end-time="2026-03-07 01:31:37Z" duration="0.238333" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="SampleScene_PortChain_BChoice_TransitionsToConfiguredNextCard" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_PortChain_BChoice_TransitionsToConfiguredNextCard" methodname="SampleScene_PortChain_BChoice_TransitionsToConfiguredNextCard" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="566321291" result="Passed" start-time="2026-03-07 01:31:37Z" end-time="2026-03-07 01:31:38Z" duration="0.235169" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" fullname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests.SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" methodname="SampleScene_WhenLoaded_CanAdvanceWeekAndResolveEvent" classname="PoxAndCrown.Tests.PlayMode.SampleSceneRuntimeFlowPlayModeTests" runstate="Runnable" seed="739371424" result="Passed" start-time="2026-03-07 01:31:38Z" end-time="2026-03-07 01:31:38Z" duration="0.232964" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />
@@ -27,9 +48,23 @@
                 </properties>
               </test-case>
             </test-suite>
-            <test-suite type="TestFixture" id="1003" name="VerticalSliceFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-03-02 11:59:17Z" end-time="2026-03-02 11:59:17Z" duration="0.007586" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1006" name="VerticalSliceFlowPlayModeTests" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-03-07 01:31:38Z" end-time="2026-03-07 01:31:38Z" duration="0.008338" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1004" name="Tick_ThreeWeeks_StateAndPhaseChanged" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests.Tick_ThreeWeeks_StateAndPhaseChanged" methodname="Tick_ThreeWeeks_StateAndPhaseChanged" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" seed="1740972258" result="Passed" start-time="2026-03-02 11:59:17Z" end-time="2026-03-02 11:59:17Z" duration="0.004707" asserts="0">
+              <test-case id="1008" name="Tick_AfterChainCompletion_DoesNotCreateNewPendingChoice" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests.Tick_AfterChainCompletion_DoesNotCreateNewPendingChoice" methodname="Tick_AfterChainCompletion_DoesNotCreateNewPendingChoice" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" seed="736186847" result="Passed" start-time="2026-03-07 01:31:38Z" end-time="2026-03-07 01:31:38Z" duration="0.003274" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="Tick_ReplaySameSeedSequence_MatchesDigest" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests.Tick_ReplaySameSeedSequence_MatchesDigest" methodname="Tick_ReplaySameSeedSequence_MatchesDigest" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" seed="758308175" result="Passed" start-time="2026-03-07 01:31:38Z" end-time="2026-03-07 01:31:38Z" duration="0.002280" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1007" name="Tick_ThreeWeeks_StateAndPhaseChanged" fullname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests.Tick_ThreeWeeks_StateAndPhaseChanged" methodname="Tick_ThreeWeeks_StateAndPhaseChanged" classname="PoxAndCrown.Tests.PlayMode.VerticalSliceFlowPlayModeTests" runstate="Runnable" seed="2140609425" result="Passed" start-time="2026-03-07 01:31:38Z" end-time="2026-03-07 01:31:38Z" duration="0.001536" asserts="0">
                 <properties>
                   <property name="_JOINTYPE" value="UnityCombinatorial" />
                   <property name="retryIteration" value="0" />

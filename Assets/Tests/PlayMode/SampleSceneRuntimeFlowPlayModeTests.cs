@@ -1,6 +1,8 @@
 using System.Collections;
 using NUnit.Framework;
+using PoxAndCrown.Runtime.Data;
 using PoxAndCrown.Runtime.Domain;
+using PoxAndCrown.Runtime.Events;
 using PoxAndCrown.Runtime.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -105,6 +107,83 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.AreEqual(hBeforeWeek - law.WeeklyHdlCost.H, state.Hdl.H);
             Assert.AreEqual(dBeforeWeek - law.WeeklyHdlCost.D, state.Hdl.D);
             Assert.AreEqual(lBeforeWeek - law.WeeklyHdlCost.L, state.Hdl.L);
+        }
+
+        [UnityTest]
+        public IEnumerator SampleScene_PortChain_BChoice_TransitionsToConfiguredNextCard()
+        {
+            yield return SceneManager.LoadSceneAsync("SampleScene", LoadSceneMode.Single);
+            yield return null;
+
+            RuntimeSceneBootstrapper bootstrapper = Object.FindFirstObjectByType<RuntimeSceneBootstrapper>();
+            Assert.IsNotNull(bootstrapper);
+            Assert.IsNotNull(bootstrapper.WeekControlPanel);
+            Assert.IsTrue(bootstrapper.WeekControlPanel.IsInitialized);
+            Assert.Greater(bootstrapper.EventCards.Count, 0);
+
+            GameState state = bootstrapper.WeekControlPanel.CurrentState;
+            ProvinceState selectedPort = null;
+            for (int i = 0; i < state.Provinces.Count; i++)
+            {
+                if (!state.Provinces[i].IsPort)
+                {
+                    continue;
+                }
+
+                selectedPort = state.Provinces[i];
+                break;
+            }
+
+            Assert.IsNotNull(selectedPort);
+            selectedPort.Phase = DiseasePhase.Outbreak;
+            selectedPort.InfectionPressure = 60;
+
+            Assert.IsTrue(bootstrapper.WeekControlPanel.NextWeek());
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.AreEqual("PORT_CHAIN_A_CARD_01", state.EventState.PendingCardId);
+
+            EventCardDefinitionSO pendingCard = FindCardById(bootstrapper.EventCards, state.EventState.PendingCardId);
+            Assert.IsNotNull(pendingCard);
+
+            EventChoiceDefinition bChoice = FindChoiceById(pendingCard, "B");
+            Assert.IsNotNull(bChoice);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(bChoice.NextCardId));
+
+            Assert.IsTrue(bootstrapper.WeekControlPanel.SelectEventChoice("B"));
+            Assert.IsFalse(state.EventState.IsAwaitingChoice);
+            Assert.AreEqual(bChoice.NextCardId, state.EventState.ActiveCardId);
+
+            Assert.IsTrue(bootstrapper.WeekControlPanel.NextWeek());
+            Assert.IsTrue(state.EventState.IsAwaitingChoice);
+            Assert.AreEqual(bChoice.NextCardId, state.EventState.PendingCardId);
+        }
+
+        private static EventCardDefinitionSO FindCardById(System.Collections.Generic.IReadOnlyList<EventCardDefinitionSO> cards, string cardId)
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                EventCardDefinitionSO card = cards[i];
+                if (card != null && string.Equals(card.CardId, cardId, System.StringComparison.Ordinal))
+                {
+                    return card;
+                }
+            }
+
+            return null;
+        }
+
+        private static EventChoiceDefinition FindChoiceById(EventCardDefinitionSO card, string choiceId)
+        {
+            for (int i = 0; i < card.Choices.Count; i++)
+            {
+                EventChoiceDefinition choice = card.Choices[i];
+                if (string.Equals(choice.ChoiceId, choiceId, System.StringComparison.Ordinal))
+                {
+                    return choice;
+                }
+            }
+
+            return null;
         }
     }
 }

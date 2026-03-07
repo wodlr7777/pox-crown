@@ -17,24 +17,24 @@ MonoBehaviour:
   _isRoot: 0
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
+    Label: "전면 봉쇄"
     NextCardId: 
     Effects:
     - EffectType: 0
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -4
+      Value: -6
       Cost:
-        H: 1
-        D: 0
-        L: 0
+        H: 2
+        D: 1
+        L: 1
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
+    Label: "단계 완화"
     NextCardId: 
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -1
+      Value: 7
       Cost:
         H: 0
-        D: 1
-        L: 0
+        D: 2
+        L: 2

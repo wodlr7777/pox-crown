@@ -17,8 +17,8 @@ MonoBehaviour:
   _isRoot: 0
   _choices:
   - ChoiceId: A
-    Label: "\uAC15\uACBD \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_03
+    Label: "선박 격리"
+    NextCardId: PORT_CHAIN_A_CARD_04
     Effects:
     - EffectType: 0
       TargetProvinceId: PORT_HIGHEST_RISK
@@ -26,14 +26,14 @@ MonoBehaviour:
       Cost:
         H: 1
         D: 0
-        L: 0
+        L: 1
   - ChoiceId: B
-    Label: "\uC644\uD654 \uB300\uC751"
-    NextCardId: PORT_CHAIN_A_CARD_03
+    Label: "검문 완화"
+    NextCardId: PORT_CHAIN_A_CARD_05
     Effects:
-    - EffectType: 0
+    - EffectType: 1
       TargetProvinceId: PORT_HIGHEST_RISK
-      Value: -1
+      Value: 3
       Cost:
         H: 0
         D: 1
