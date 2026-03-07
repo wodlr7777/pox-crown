@@ -58,7 +58,7 @@
 - 명령:
   `.\tools\Check-MvpBaseline.ps1`
 - 성공 조건:
-  - EditMode `total >= 68`, `failed = 0`
+  - EditMode `total >= 70`, `failed = 0`
   - PlayMode `total >= 9`, `failed = 0`
   - 결과 XML 파싱 성공
   - `git status --short` 기준 허용되지 않은 추적 변경 없음

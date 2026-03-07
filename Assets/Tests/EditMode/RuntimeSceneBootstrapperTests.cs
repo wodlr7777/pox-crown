@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using PoxAndCrown.Runtime.Data;
 using PoxAndCrown.Runtime.Domain;
@@ -59,6 +60,42 @@ namespace PoxAndCrown.Tests.EditMode
             Assert.AreEqual(12, bootstrapper.WeekControlPanel.AvailableLaws.Count);
 
             Object.DestroyImmediate(runtimeRoot);
+        }
+
+        [Test]
+        public void InitializeRuntime_WhenHudPresenterMissing_InstantiatesPrefabBackedPresenter()
+        {
+            ProvinceDefinitionSO province = CreateProvinceDefinition("P-PORT-01", "항만 주 1", true, 55f, 45f, 3, 4, 2);
+            LawDefinitionSO[] laws =
+            {
+                LawDefinitionSO.CreateForTests("LAW_TEST", "테스트 법안", new ResourceCost(1, 0, 0), -1, -1, 1)
+            };
+            EventCardDefinitionSO[] cards = EventCardDefinitionSO.CreateLinearChainForTests("PORT_CHAIN_A", 2).ToArray();
+
+            GameObject runtimeRoot = new GameObject("RuntimeRoot_PrefabHud");
+            RuntimeSceneBootstrapper bootstrapper = runtimeRoot.AddComponent<RuntimeSceneBootstrapper>();
+            bootstrapper.SetDataForTests(new[] { province }, laws, cards);
+
+            bootstrapper.InitializeRuntime();
+
+            Assert.IsNotNull(bootstrapper.HudPresenter);
+            Assert.AreEqual("RuntimeHudRoot", bootstrapper.HudPresenter.gameObject.name);
+            Assert.IsFalse(GetPrivateField<bool>(bootstrapper.HudPresenter, "_autoBuildUi"));
+
+            Object.DestroyImmediate(runtimeRoot);
+            Object.DestroyImmediate(province);
+            Object.DestroyImmediate(laws[0]);
+            for (int i = 0; i < cards.Length; i++)
+            {
+                Object.DestroyImmediate(cards[i]);
+            }
+        }
+
+        private static T GetPrivateField<T>(object target, string fieldName)
+        {
+            FieldInfo field = target.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, $"{target.GetType().Name}.{fieldName} 비공개 필드가 필요합니다.");
+            return (T)field.GetValue(target);
         }
 
         private static ProvinceDefinitionSO CreateProvinceDefinition(

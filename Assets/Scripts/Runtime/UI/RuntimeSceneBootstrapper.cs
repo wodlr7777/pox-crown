@@ -16,6 +16,8 @@ namespace PoxAndCrown.Runtime.UI
 {
     public class RuntimeSceneBootstrapper : MonoBehaviour
     {
+        private const string RuntimeHudPrefabPath = "UI/RuntimeHudRoot";
+
         [Header("데이터 참조")]
         [SerializeField] private ProvinceDefinitionSO[] _provinceDefinitions = Array.Empty<ProvinceDefinitionSO>();
         [SerializeField] private LawDefinitionSO[] _lawDefinitions = Array.Empty<LawDefinitionSO>();
@@ -32,6 +34,7 @@ namespace PoxAndCrown.Runtime.UI
         [SerializeField] private RuntimeProvinceMapView _mapView;
         [SerializeField] private ProvinceTooltipPresenter _tooltipPresenter;
         [SerializeField] private RuntimeHudPresenter _hudPresenter;
+        [SerializeField] private bool _allowHudRuntimeFallback;
 
         [SerializeField] private bool _autoInitializeOnAwake = true;
 
@@ -143,7 +146,7 @@ namespace PoxAndCrown.Runtime.UI
 
             if (_hudPresenter == null)
             {
-                _hudPresenter = CreateOrGetComponent<RuntimeHudPresenter>("RuntimeHudPresenter");
+                _hudPresenter = CreateOrInstantiateHudPresenter();
             }
         }
 
@@ -158,6 +161,37 @@ namespace PoxAndCrown.Runtime.UI
             GameObject child = new GameObject(objectName);
             child.transform.SetParent(transform, false);
             return child.AddComponent<T>();
+        }
+
+        private RuntimeHudPresenter CreateOrInstantiateHudPresenter()
+        {
+            RuntimeHudPresenter existing = GetComponentInChildren<RuntimeHudPresenter>(true);
+            if (existing != null)
+            {
+                return existing;
+            }
+
+            GameObject prefab = Resources.Load<GameObject>(RuntimeHudPrefabPath);
+            if (prefab != null)
+            {
+                GameObject instance = Instantiate(prefab, transform, false);
+                instance.name = prefab.name;
+                RuntimeHudPresenter presenter = instance.GetComponent<RuntimeHudPresenter>();
+                if (presenter != null)
+                {
+                    return presenter;
+                }
+            }
+
+            if (_allowHudRuntimeFallback)
+            {
+                GameObject fallback = new GameObject("RuntimeHudPresenter");
+                fallback.transform.SetParent(transform, false);
+                RuntimeHudPresenter presenter = fallback.AddComponent<RuntimeHudPresenter>();
+                return presenter;
+            }
+
+            throw new InvalidOperationException($"HUD 프리팹을 찾을 수 없습니다: Resources/{RuntimeHudPrefabPath}");
         }
 
         private void EnsureDataDefinitions()
