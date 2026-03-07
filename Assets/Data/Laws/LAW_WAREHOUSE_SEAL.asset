@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c8313bc5834284bbd7b1406c344b20, type: 3}
+  m_Name: LAW_WAREHOUSE_SEAL
+  m_EditorClassIdentifier: PoxAndCrown.Runtime::PoxAndCrown.Runtime.Data.LawDefinitionSO
+  _lawId: LAW_WAREHOUSE_SEAL
+  _displayName: "\uCC3D\uACE0 \uBD09\uC1C4\uB839"
+  _weeklyHdlCost:
+    H: 1
+    D: 1
+    L: 1
+  _ingressModifier: -2
+  _spreadModifier: -4
+  _complianceModifier: -3

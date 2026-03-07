@@ -4,9 +4,9 @@ $scriptUnderTest = Join-Path $projectRoot "Check-MvpBaseline.ps1"
 
 function New-MvpBaselineTestRepo {
     param(
-        [int]$EditModeTotal = 63,
+        [int]$EditModeTotal = 68,
         [int]$EditModeFailed = 0,
-        [int]$PlayModeTotal = 8,
+        [int]$PlayModeTotal = 9,
         [int]$PlayModeFailed = 0,
         [switch]$SkipResultFiles,
         [int]$RunExitCode = 0
@@ -91,7 +91,7 @@ Describe "Check-MvpBaseline" {
     }
 
     It "EditMode 또는 PlayMode 총수가 기준선보다 낮으면 실패한다" {
-        $testRepo = New-MvpBaselineTestRepo -EditModeTotal 62 -PlayModeTotal 7
+        $testRepo = New-MvpBaselineTestRepo -EditModeTotal 67 -PlayModeTotal 8
 
         $output = & powershell -ExecutionPolicy Bypass -File $scriptUnderTest -ProjectPath $testRepo 2>&1 | Out-String
         $exitCode = $LASTEXITCODE

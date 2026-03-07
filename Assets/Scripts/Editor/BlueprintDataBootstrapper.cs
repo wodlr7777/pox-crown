@@ -83,6 +83,12 @@ namespace PoxAndCrown.Editor
             CreateLaw("LAW_TRAVEL_PERMIT", "이동 허가증 제도", 1, 1, 0, -6, -2, -1);
             CreateLaw("LAW_RELIEF_GRAIN", "구휼 곡물 배급", 0, 1, 1, 1, -1, 6);
             CreateLaw("LAW_GATHERING_BAN", "종교 집회 제한", 1, 0, 1, 0, -6, -3);
+            CreateLaw("LAW_WHARF_INSPECTION", "부두 장부 감사", 0, 1, 1, -4, -1, -2);
+            CreateLaw("LAW_WAREHOUSE_SEAL", "창고 봉쇄령", 1, 1, 1, -2, -4, -3);
+            CreateLaw("LAW_GUILD_PATROL", "길드 순찰 인가", 0, 0, 2, -1, -3, -2);
+            CreateLaw("LAW_PRICE_CAP", "생필품 상한가", 0, 2, 0, 0, -1, 4);
+            CreateLaw("LAW_TAX_DEFERRAL", "세금 징수 유예", 0, 1, 1, 1, 0, 5);
+            CreateLaw("LAW_PUBLIC_WORK_GANG", "부역 정비대", 1, 0, 1, 0, -4, -1);
 
             for (int i = 0; i < PortCardSpecs.Count; i++)
             {

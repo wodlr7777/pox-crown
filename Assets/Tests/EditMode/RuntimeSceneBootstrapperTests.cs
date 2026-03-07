@@ -46,6 +46,21 @@ namespace PoxAndCrown.Tests.EditMode
             }
         }
 
+        [Test]
+        public void InitializeRuntime_WhenUsingProjectData_LoadsTwelveLawDefinitions()
+        {
+            GameObject runtimeRoot = new GameObject("RuntimeRoot_ProjectDataLaws");
+            RuntimeSceneBootstrapper bootstrapper = runtimeRoot.AddComponent<RuntimeSceneBootstrapper>();
+
+            bootstrapper.InitializeRuntime();
+
+            Assert.IsNotNull(bootstrapper.WeekControlPanel);
+            Assert.IsTrue(bootstrapper.WeekControlPanel.IsInitialized);
+            Assert.AreEqual(12, bootstrapper.WeekControlPanel.AvailableLaws.Count);
+
+            Object.DestroyImmediate(runtimeRoot);
+        }
+
         private static ProvinceDefinitionSO CreateProvinceDefinition(
             string provinceId,
             string displayName,

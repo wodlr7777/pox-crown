@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c8313bc5834284bbd7b1406c344b20, type: 3}
+  m_Name: LAW_WHARF_INSPECTION
+  m_EditorClassIdentifier: PoxAndCrown.Runtime::PoxAndCrown.Runtime.Data.LawDefinitionSO
+  _lawId: LAW_WHARF_INSPECTION
+  _displayName: "\uBD80\uB450 \uC7A5\uBD80 \uAC10\uC0AC"
+  _weeklyHdlCost:
+    H: 0
+    D: 1
+    L: 1
+  _ingressModifier: -4
+  _spreadModifier: -1
+  _complianceModifier: -2

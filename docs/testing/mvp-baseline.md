@@ -16,8 +16,8 @@
 
 ## 자동 검증 통과 조건
 - `.\tools\Run-UnityTests.ps1 -Mode Both`가 내부적으로 성공한다.
-- EditMode 결과 XML이 존재하고 `total >= 63`, `failed = 0` 이다.
-- PlayMode 결과 XML이 존재하고 `total >= 8`, `failed = 0` 이다.
+- EditMode 결과 XML이 존재하고 `total >= 68`, `failed = 0` 이다.
+- PlayMode 결과 XML이 존재하고 `total >= 9`, `failed = 0` 이다.
 - `git status --short` 기준 허용되지 않은 추적 변경이 없다.
 
 ## 수동 확인 항목
@@ -33,6 +33,6 @@
 
 ## 실패 원인 분류
 - `테스트 실패`: Unity 테스트 자체가 실패했거나 `Run-UnityTests.ps1` 종료코드가 비정상이다.
-- `기준선 미달`: 총 테스트 수가 EditMode 63, PlayMode 8보다 낮다.
+- `기준선 미달`: 총 테스트 수가 EditMode 68, PlayMode 9보다 낮다.
 - `결과 파일 누락`: XML 생성 또는 파싱에 실패했다.
 - `작업트리 오염`: 추적 파일 변경이 남아 잠금 상태가 아니다.

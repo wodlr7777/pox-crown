@@ -85,9 +85,9 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.IsNotNull(bootstrapper);
             Assert.IsNotNull(bootstrapper.WeekControlPanel);
             Assert.IsNotNull(bootstrapper.HudPresenter);
-            Assert.Greater(bootstrapper.WeekControlPanel.AvailableLaws.Count, 0);
+            Assert.AreEqual(12, bootstrapper.WeekControlPanel.AvailableLaws.Count);
 
-            var law = bootstrapper.WeekControlPanel.AvailableLaws[0];
+            LawDefinitionSO law = bootstrapper.WeekControlPanel.AvailableLaws[0];
             GameState state = bootstrapper.WeekControlPanel.CurrentState;
             int hBeforeActivation = state.Hdl.H;
             int dBeforeActivation = state.Hdl.D;
@@ -116,6 +116,45 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.AreEqual(dBeforeWeek - law.WeeklyHdlCost.D, state.Hdl.D);
             Assert.AreEqual(lBeforeWeek - law.WeeklyHdlCost.L, state.Hdl.L);
             Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentWeekOutcomeText"), Does.Contain("주간 요약"));
+        }
+
+        [UnityTest]
+        public IEnumerator SampleScene_HudCanCycleToLastLaw_AndActivateIt()
+        {
+            yield return SceneManager.LoadSceneAsync("SampleScene", LoadSceneMode.Single);
+            yield return null;
+
+            RuntimeSceneBootstrapper bootstrapper = Object.FindFirstObjectByType<RuntimeSceneBootstrapper>();
+            Assert.IsNotNull(bootstrapper);
+            Assert.IsNotNull(bootstrapper.WeekControlPanel);
+            Assert.IsNotNull(bootstrapper.HudPresenter);
+            Assert.AreEqual(12, bootstrapper.WeekControlPanel.AvailableLaws.Count);
+
+            LawDefinitionSO law = bootstrapper.WeekControlPanel.AvailableLaws[bootstrapper.WeekControlPanel.AvailableLaws.Count - 1];
+            GameState state = bootstrapper.WeekControlPanel.CurrentState;
+            int hBefore = state.Hdl.H;
+            int dBefore = state.Hdl.D;
+            int lBefore = state.Hdl.L;
+
+            for (int i = 0; i < bootstrapper.WeekControlPanel.AvailableLaws.Count - 1; i++)
+            {
+                InvokeHudMethod(bootstrapper.HudPresenter, "OnNextLawClicked");
+            }
+
+            bootstrapper.HudPresenter.RefreshForTests();
+            yield return null;
+
+            Assert.That(bootstrapper.HudPresenter.CurrentLawSelectionText, Does.Contain(law.DisplayName));
+
+            InvokeHudMethod(bootstrapper.HudPresenter, "OnActivateLawClicked");
+            bootstrapper.HudPresenter.RefreshForTests();
+            yield return null;
+
+            Assert.AreEqual(hBefore - law.WeeklyHdlCost.H, state.Hdl.H);
+            Assert.AreEqual(dBefore - law.WeeklyHdlCost.D, state.Hdl.D);
+            Assert.AreEqual(lBefore - law.WeeklyHdlCost.L, state.Hdl.L);
+            Assert.That(bootstrapper.HudPresenter.CurrentActiveLawsText, Does.Contain(law.DisplayName));
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentActionFeedbackText"), Does.Contain(law.DisplayName));
         }
 
         [UnityTest]
@@ -242,6 +281,13 @@ namespace PoxAndCrown.Tests.PlayMode
             PropertyInfo property = presenter.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public);
             Assert.IsNotNull(property, $"{propertyName} 공개 프로퍼티가 필요합니다.");
             return property.GetValue(presenter) as string ?? string.Empty;
+        }
+
+        private static void InvokeHudMethod(RuntimeHudPresenter presenter, string methodName)
+        {
+            MethodInfo method = presenter.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(method, $"{methodName} 비공개 메서드가 필요합니다.");
+            method.Invoke(presenter, null);
         }
     }
 }

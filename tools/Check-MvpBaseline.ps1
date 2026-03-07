@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$ProjectPath = ".",
-    [int]$ExpectedEditModeTotal = 63,
-    [int]$ExpectedPlayModeTotal = 8
+    [int]$ExpectedEditModeTotal = 68,
+    [int]$ExpectedPlayModeTotal = 9
 )
 
 Set-StrictMode -Version Latest
