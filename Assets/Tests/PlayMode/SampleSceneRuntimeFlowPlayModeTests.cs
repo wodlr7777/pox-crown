@@ -8,6 +8,7 @@ using PoxAndCrown.Runtime.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace PoxAndCrown.Tests.PlayMode
 {
@@ -138,7 +139,7 @@ namespace PoxAndCrown.Tests.PlayMode
 
             for (int i = 0; i < bootstrapper.WeekControlPanel.AvailableLaws.Count - 1; i++)
             {
-                InvokeHudMethod(bootstrapper.HudPresenter, "OnNextLawClicked");
+                InvokeHudButton(bootstrapper.HudPresenter, "_nextLawButton");
             }
 
             bootstrapper.HudPresenter.RefreshForTests();
@@ -146,7 +147,7 @@ namespace PoxAndCrown.Tests.PlayMode
 
             Assert.That(bootstrapper.HudPresenter.CurrentLawSelectionText, Does.Contain(law.DisplayName));
 
-            InvokeHudMethod(bootstrapper.HudPresenter, "OnActivateLawClicked");
+            InvokeHudButton(bootstrapper.HudPresenter, "_activateLawButton");
             bootstrapper.HudPresenter.RefreshForTests();
             yield return null;
 
@@ -283,11 +284,13 @@ namespace PoxAndCrown.Tests.PlayMode
             return property.GetValue(presenter) as string ?? string.Empty;
         }
 
-        private static void InvokeHudMethod(RuntimeHudPresenter presenter, string methodName)
+        private static void InvokeHudButton(RuntimeHudPresenter presenter, string fieldName)
         {
-            MethodInfo method = presenter.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsNotNull(method, $"{methodName} 비공개 메서드가 필요합니다.");
-            method.Invoke(presenter, null);
+            FieldInfo field = presenter.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, $"{fieldName} 비공개 필드가 필요합니다.");
+            Button button = field.GetValue(presenter) as Button;
+            Assert.IsNotNull(button, $"{fieldName} 버튼 참조가 필요합니다.");
+            button.onClick.Invoke();
         }
     }
 }

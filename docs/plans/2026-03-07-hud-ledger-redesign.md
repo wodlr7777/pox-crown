@@ -29,12 +29,12 @@
 3. `RuntimeHudPrefabBuilder`를 추가해 장부형 HUD 프리팹과 `HudParchment`, `HudWood`, `HudButton`, `HudButtonActive` 스프라이트를 생성하도록 했다.
 4. EditMode 테스트로 누락 참조 실패와 prefab 기반 presenter 인스턴스화를 고정했다.
 5. PlayMode 테스트로 HUD 경유 법안 순환/집행과 기존 이벤트/툴팁 흐름이 유지되는지 확인했다.
-6. `Check-MvpBaseline.ps1`와 관련 문서를 `EditMode 70`, `PlayMode 9` 기준으로 갱신했다.
+6. `Check-MvpBaseline.ps1`와 관련 문서를 `EditMode 71`, `PlayMode 9` 기준으로 갱신했다.
 
 ## 테스트/검증
 - EditMode
   - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode EditMode -ProjectPath .`
-  - 결과: `total=70`, `failed=0`, `result=Passed`
+  - 결과: `total=71`, `failed=0`, `result=Passed`
 - PlayMode
   - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Run-UnityTests.ps1 -Mode PlayMode -ProjectPath .`
   - 결과: `total=9`, `failed=0`, `result=Passed`
@@ -43,7 +43,7 @@
   - 결과: `RuntimeHudRoot.prefab`, `HudSkin/*.png` 생성
 - MVP 잠금
   - 명령: `powershell -ExecutionPolicy Bypass -File .\tools\Check-MvpBaseline.ps1 -ProjectPath .`
-  - 기준: EditMode `70`, PlayMode `9`
+  - 기준: EditMode `71`, PlayMode `9`
 
 ## 리스크 및 롤백
 - 리스크

@@ -31,6 +31,21 @@ namespace PoxAndCrown.Tests.EditMode
             Object.DestroyImmediate(root);
         }
 
+        [Test]
+        public void Initialize_AutoBuildEnabled_CreatesFallbackWithoutFontException()
+        {
+            GameObject root = new GameObject("RuntimeHudPresenterFallbackTests");
+            RuntimeHudPresenter presenter = root.AddComponent<RuntimeHudPresenter>();
+            SetPrivateField(presenter, "_autoBuildUi", true);
+
+            (WeekControlPanel panel, MapModeController mapModeController, RuntimeProvinceMapView mapView, ProvinceTooltipPresenter tooltipPresenter) =
+                CreateRuntimeDependencies(root);
+
+            Assert.DoesNotThrow(() => presenter.Initialize(panel, mapModeController, mapView, tooltipPresenter));
+            Assert.That(presenter.CurrentEventStatusText, Does.Contain("이벤트 상태:"));
+            Object.DestroyImmediate(root);
+        }
+
         private static (WeekControlPanel panel, MapModeController mapModeController, RuntimeProvinceMapView mapView, ProvinceTooltipPresenter tooltipPresenter)
             CreateRuntimeDependencies(GameObject root)
         {

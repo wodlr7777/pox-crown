@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$ProjectPath = ".",
-    [int]$ExpectedEditModeTotal = 70,
+    [int]$ExpectedEditModeTotal = 71,
     [int]$ExpectedPlayModeTotal = 9
 )
 

@@ -642,7 +642,12 @@ namespace PoxAndCrown.Runtime.UI
                 return _font;
             }
 
-            _font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (_font == null)
+            {
+                _font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            }
+
             return _font;
         }
 
