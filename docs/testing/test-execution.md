@@ -9,7 +9,9 @@
 - `BP-8.2`
 
 ## 기본 실행 명령
-- 전체(권장):
+- MVP 잠금 검증(권장):
+  `.\tools\Check-MvpBaseline.ps1`
+- 전체 테스트 실행:
   `.\tools\Run-UnityTests.ps1 -Mode Both`
 - EditMode만:
   `.\tools\Run-UnityTests.ps1 -Mode EditMode`
@@ -24,6 +26,7 @@
 1. `Preflight` 환경 점검 실행
 2. `EditMode` 테스트 실행
 3. `PlayMode` 테스트 실행
+4. MVP 잠금이 필요하면 `Check-MvpBaseline.ps1`로 기준선과 작업트리를 함께 검증한다.
 
 ## Preflight 결과 규약
 - 리포트 파일: `TestResults/preflight-YYYYMMDD-HHmmss.json`
@@ -49,6 +52,21 @@
 - EditMode 로그: `TestResults/editmode.log`
 - PlayMode XML: `TestResults/playmode.xml`
 - PlayMode 로그: `TestResults/playmode.log`
+- `TestResults/`, `UserSettings/`는 로컬 산출물이므로 저장소 추적 대상이 아니다.
+
+## MVP 잠금 기준
+- 명령:
+  `.\tools\Check-MvpBaseline.ps1`
+- 성공 조건:
+  - EditMode `total >= 63`, `failed = 0`
+  - PlayMode `total >= 8`, `failed = 0`
+  - 결과 XML 파싱 성공
+  - `git status --short` 기준 허용되지 않은 추적 변경 없음
+- 실패 원인 분류:
+  - `테스트 실패`
+  - `기준선 미달`
+  - `결과 파일 누락`
+  - `작업트리 오염`
 
 ## 성공 판정(엄격 모드)
 - 아래 조건을 모두 만족해야 성공으로 간주한다.
