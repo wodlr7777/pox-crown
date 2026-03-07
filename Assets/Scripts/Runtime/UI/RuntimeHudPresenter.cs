@@ -36,8 +36,10 @@ namespace PoxAndCrown.Runtime.UI
         private Text _weekText;
         private Text _hdlText;
         private Text _eventText;
+        private Text _actionFeedbackText;
         private Text _lawSelectionText;
         private Text _activeLawsText;
+        private Text _weekOutcomeText;
         private Text _tooltipText;
         private Button _nextWeekButton;
         private RectTransform _choiceContainer;
@@ -50,6 +52,12 @@ namespace PoxAndCrown.Runtime.UI
         public string CurrentLawSelectionText => _lawSelectionText == null ? string.Empty : _lawSelectionText.text;
 
         public string CurrentActiveLawsText => _activeLawsText == null ? string.Empty : _activeLawsText.text;
+
+        public string CurrentActionFeedbackText => _actionFeedbackText == null ? string.Empty : _actionFeedbackText.text;
+
+        public string CurrentWeekOutcomeText => _weekOutcomeText == null ? string.Empty : _weekOutcomeText.text;
+
+        public string CurrentEventStatusText => _eventText == null ? string.Empty : _eventText.text;
 
         public string CurrentTooltipProvinceId { get; private set; } = string.Empty;
 
@@ -103,33 +111,39 @@ namespace PoxAndCrown.Runtime.UI
             panelRect.anchorMax = new Vector2(0f, 1f);
             panelRect.pivot = new Vector2(0f, 1f);
             panelRect.anchoredPosition = new Vector2(12f, -12f);
-            panelRect.sizeDelta = new Vector2(430f, 900f);
+            panelRect.sizeDelta = new Vector2(430f, 1040f);
 
             _weekText = CreateText("WeekText", panel.transform, new Vector2(10f, -10f), new Vector2(400f, 26f), 18);
             _hdlText = CreateText("HdlText", panel.transform, new Vector2(10f, -40f), new Vector2(400f, 26f), 16);
-            _eventText = CreateText("EventText", panel.transform, new Vector2(10f, -70f), new Vector2(400f, 50f), 15);
+            _eventText = CreateText("EventText", panel.transform, new Vector2(10f, -70f), new Vector2(410f, 52f), 15);
+            _eventText.alignment = TextAnchor.UpperLeft;
+            _eventText.verticalOverflow = VerticalWrapMode.Truncate;
 
-            _nextWeekButton = CreateButton("다음 주 진행", panel.transform, new Vector2(10f, -125f), new Vector2(130f, 34f), OnNextWeekClicked).Button;
-            CreateButton("위험도", panel.transform, new Vector2(150f, -125f), new Vector2(130f, 34f), OnRiskModeClicked);
-            CreateButton("수용력", panel.transform, new Vector2(290f, -125f), new Vector2(130f, 34f), OnCapacityModeClicked);
-            CreateButton("추정감염", panel.transform, new Vector2(10f, -165f), new Vector2(130f, 34f), OnEstimatedCasesModeClicked);
-            CreateButton("전염경로", panel.transform, new Vector2(150f, -165f), new Vector2(130f, 34f), OnTransmissionRouteModeClicked);
-            CreateButton("순응/치안", panel.transform, new Vector2(290f, -165f), new Vector2(130f, 34f), OnComplianceOrderModeClicked);
-            CreateButton("경제타격", panel.transform, new Vector2(10f, -205f), new Vector2(130f, 34f), OnEconomicImpactModeClicked);
+            _actionFeedbackText = CreateText("ActionFeedbackText", panel.transform, new Vector2(10f, -128f), new Vector2(410f, 48f), 14);
+            _actionFeedbackText.alignment = TextAnchor.UpperLeft;
+            _actionFeedbackText.verticalOverflow = VerticalWrapMode.Truncate;
 
-            _lawSelectionText = CreateText("LawSelectionText", panel.transform, new Vector2(10f, -250f), new Vector2(410f, 72f), 14);
+            _nextWeekButton = CreateButton("다음 주 진행", panel.transform, new Vector2(10f, -182f), new Vector2(130f, 34f), OnNextWeekClicked).Button;
+            CreateButton("위험도", panel.transform, new Vector2(150f, -182f), new Vector2(130f, 34f), OnRiskModeClicked);
+            CreateButton("수용력", panel.transform, new Vector2(290f, -182f), new Vector2(130f, 34f), OnCapacityModeClicked);
+            CreateButton("추정감염", panel.transform, new Vector2(10f, -222f), new Vector2(130f, 34f), OnEstimatedCasesModeClicked);
+            CreateButton("전염경로", panel.transform, new Vector2(150f, -222f), new Vector2(130f, 34f), OnTransmissionRouteModeClicked);
+            CreateButton("순응/치안", panel.transform, new Vector2(290f, -222f), new Vector2(130f, 34f), OnComplianceOrderModeClicked);
+            CreateButton("경제타격", panel.transform, new Vector2(10f, -262f), new Vector2(130f, 34f), OnEconomicImpactModeClicked);
+
+            _lawSelectionText = CreateText("LawSelectionText", panel.transform, new Vector2(10f, -306f), new Vector2(410f, 78f), 14);
             _lawSelectionText.alignment = TextAnchor.UpperLeft;
             _lawSelectionText.verticalOverflow = VerticalWrapMode.Truncate;
 
-            CreateButton("법안 이전", panel.transform, new Vector2(10f, -330f), new Vector2(130f, 32f), OnPrevLawClicked);
-            CreateButton("법안 다음", panel.transform, new Vector2(150f, -330f), new Vector2(130f, 32f), OnNextLawClicked);
-            CreateButton("법안 집행", panel.transform, new Vector2(290f, -330f), new Vector2(130f, 32f), OnActivateLawClicked);
+            CreateButton("법안 이전", panel.transform, new Vector2(10f, -390f), new Vector2(130f, 32f), OnPrevLawClicked);
+            CreateButton("법안 다음", panel.transform, new Vector2(150f, -390f), new Vector2(130f, 32f), OnNextLawClicked);
+            CreateButton("법안 집행", panel.transform, new Vector2(290f, -390f), new Vector2(130f, 32f), OnActivateLawClicked);
 
-            _activeLawsText = CreateText("ActiveLawsText", panel.transform, new Vector2(10f, -370f), new Vector2(410f, 100f), 14);
+            _activeLawsText = CreateText("ActiveLawsText", panel.transform, new Vector2(10f, -430f), new Vector2(410f, 96f), 14);
             _activeLawsText.alignment = TextAnchor.UpperLeft;
             _activeLawsText.verticalOverflow = VerticalWrapMode.Truncate;
 
-            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -480f), new Vector2(390f, 24f), 15);
+            Text choiceTitle = CreateText("ChoiceTitle", panel.transform, new Vector2(10f, -534f), new Vector2(390f, 24f), 15);
             choiceTitle.text = "이벤트 선택지";
 
             GameObject choiceContainerObject = CreateUiObject("ChoiceContainer", panel.transform);
@@ -137,10 +151,14 @@ namespace PoxAndCrown.Runtime.UI
             _choiceContainer.anchorMin = new Vector2(0f, 1f);
             _choiceContainer.anchorMax = new Vector2(0f, 1f);
             _choiceContainer.pivot = new Vector2(0f, 1f);
-            _choiceContainer.anchoredPosition = new Vector2(10f, -510f);
+            _choiceContainer.anchoredPosition = new Vector2(10f, -564f);
             _choiceContainer.sizeDelta = new Vector2(410f, 170f);
 
-            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -700f), new Vector2(410f, 165f), 14);
+            _weekOutcomeText = CreateText("WeekOutcomeText", panel.transform, new Vector2(10f, -746f), new Vector2(410f, 108f), 14);
+            _weekOutcomeText.alignment = TextAnchor.UpperLeft;
+            _weekOutcomeText.verticalOverflow = VerticalWrapMode.Truncate;
+
+            _tooltipText = CreateText("TooltipText", panel.transform, new Vector2(10f, -862f), new Vector2(410f, 170f), 14);
             _tooltipText.alignment = TextAnchor.UpperLeft;
             _tooltipText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _tooltipText.verticalOverflow = VerticalWrapMode.Truncate;
@@ -182,10 +200,11 @@ namespace PoxAndCrown.Runtime.UI
             _weekText.text = $"주차: {state.Week}";
             _hdlText.text = $"자원 H/D/L: {state.Hdl.H} / {state.Hdl.D} / {state.Hdl.L}";
             _eventText.text = state.EventState.IsAwaitingChoice
-                ? $"이벤트 대기: {state.EventState.PendingCardId}"
-                : "이벤트 대기: 없음";
+                ? $"이벤트 상태: 선택 필요 - {state.EventState.PendingCardId}"
+                : "이벤트 상태: 대기 없음";
             _nextWeekButton.interactable = !state.EventState.IsAwaitingChoice;
 
+            RefreshFeedbackTexts();
             RefreshLawSection(state);
             RefreshChoiceButtons(state.EventState.PendingChoices);
 
@@ -203,6 +222,31 @@ namespace PoxAndCrown.Runtime.UI
             CurrentTooltipProvinceId = targetProvince.ProvinceId;
             _tooltipText.text =
                 $"툴팁 대상: {targetProvince.DisplayName} ({targetProvince.ProvinceId})\n{_tooltipPresenter.BuildTooltip(targetProvince, 3)}";
+        }
+
+        private void RefreshFeedbackTexts()
+        {
+            if (_actionFeedbackText != null)
+            {
+                string actionMessage = _weekControlPanel == null
+                    ? string.Empty
+                    : _weekControlPanel.LastActionResult.Message;
+                _actionFeedbackText.text = string.IsNullOrWhiteSpace(actionMessage)
+                    ? "최근 행동 결과: 아직 없습니다."
+                    : $"최근 행동 결과: {actionMessage}";
+            }
+
+            if (_weekOutcomeText != null)
+            {
+                WeekOutcomeSummary summary = _weekControlPanel == null ? null : _weekControlPanel.LastWeekOutcomeSummary;
+                if (summary == null || summary.FormattedLines == null || summary.FormattedLines.Count == 0)
+                {
+                    _weekOutcomeText.text = "주간 요약: 아직 없습니다.";
+                    return;
+                }
+
+                _weekOutcomeText.text = string.Join("\n", summary.FormattedLines);
+            }
         }
 
         private void RefreshLawSection(GameState state)
@@ -282,7 +326,7 @@ namespace PoxAndCrown.Runtime.UI
                 return;
             }
 
-            _weekControlPanel.NextWeek();
+            _weekControlPanel.TryNextWeekDetailed();
             RefreshView();
         }
 
@@ -329,7 +373,7 @@ namespace PoxAndCrown.Runtime.UI
                 return;
             }
 
-            _weekControlPanel.SelectEventChoice(choiceId);
+            _weekControlPanel.TrySelectEventChoiceDetailed(choiceId);
             RefreshView();
         }
 
@@ -381,7 +425,7 @@ namespace PoxAndCrown.Runtime.UI
                 return;
             }
 
-            _weekControlPanel.ActivateLaw(law.LawId);
+            _weekControlPanel.TryActivateLawDetailed(law.LawId);
             RefreshView();
         }
 

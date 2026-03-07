@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using NUnit.Framework;
 using PoxAndCrown.Runtime.Data;
 using PoxAndCrown.Runtime.Domain;
@@ -69,6 +70,9 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.AreEqual(MapMode.EconomicImpact, bootstrapper.MapModeController.CurrentMode);
             Assert.AreEqual(selectedCandidate.ProvinceId, bootstrapper.HudPresenter.CurrentTooltipProvinceId);
             Assert.That(bootstrapper.HudPresenter.CurrentTooltipText, Does.Contain(selectedCandidate.ProvinceId));
+            Assert.That(bootstrapper.HudPresenter.CurrentTooltipText, Does.Contain("질병 단계:"));
+            Assert.That(bootstrapper.HudPresenter.CurrentTooltipText, Does.Contain("격리/치료/매장 수용력:"));
+            Assert.That(bootstrapper.HudPresenter.CurrentTooltipText, Does.Contain("위험 기여도 총합:"));
         }
 
         [UnityTest]
@@ -97,16 +101,57 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.AreEqual(dBeforeActivation - law.WeeklyHdlCost.D, state.Hdl.D);
             Assert.AreEqual(lBeforeActivation - law.WeeklyHdlCost.L, state.Hdl.L);
             Assert.That(bootstrapper.HudPresenter.CurrentActiveLawsText, Does.Contain(law.DisplayName));
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentActionFeedbackText"), Does.Contain("집행"));
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentActionFeedbackText"), Does.Contain(law.DisplayName));
 
             int hBeforeWeek = state.Hdl.H;
             int dBeforeWeek = state.Hdl.D;
             int lBeforeWeek = state.Hdl.L;
 
             Assert.IsTrue(bootstrapper.WeekControlPanel.NextWeek());
+            bootstrapper.HudPresenter.RefreshForTests();
+            yield return null;
 
             Assert.AreEqual(hBeforeWeek - law.WeeklyHdlCost.H, state.Hdl.H);
             Assert.AreEqual(dBeforeWeek - law.WeeklyHdlCost.D, state.Hdl.D);
             Assert.AreEqual(lBeforeWeek - law.WeeklyHdlCost.L, state.Hdl.L);
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentWeekOutcomeText"), Does.Contain("주간 요약"));
+        }
+
+        [UnityTest]
+        public IEnumerator SampleScene_NextWeekFeedback_UpdatesEventStatusAndSummary()
+        {
+            yield return SceneManager.LoadSceneAsync("SampleScene", LoadSceneMode.Single);
+            yield return null;
+
+            RuntimeSceneBootstrapper bootstrapper = Object.FindFirstObjectByType<RuntimeSceneBootstrapper>();
+            Assert.IsNotNull(bootstrapper);
+            Assert.IsNotNull(bootstrapper.WeekControlPanel);
+            Assert.IsNotNull(bootstrapper.HudPresenter);
+
+            GameState state = bootstrapper.WeekControlPanel.CurrentState;
+            ProvinceState selectedPort = null;
+            for (int i = 0; i < state.Provinces.Count; i++)
+            {
+                if (!state.Provinces[i].IsPort)
+                {
+                    continue;
+                }
+
+                selectedPort = state.Provinces[i];
+                break;
+            }
+
+            Assert.IsNotNull(selectedPort);
+            selectedPort.Phase = DiseasePhase.Outbreak;
+            selectedPort.InfectionPressure = 60;
+
+            Assert.IsTrue(bootstrapper.WeekControlPanel.NextWeek());
+            bootstrapper.HudPresenter.RefreshForTests();
+            yield return null;
+
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentEventStatusText"), Does.Contain("선택 필요"));
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentWeekOutcomeText"), Does.Contain("대기 이벤트"));
         }
 
         [UnityTest]
@@ -120,6 +165,7 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.IsNotNull(bootstrapper.WeekControlPanel);
             Assert.IsTrue(bootstrapper.WeekControlPanel.IsInitialized);
             Assert.Greater(bootstrapper.EventCards.Count, 0);
+            Assert.IsNotNull(bootstrapper.HudPresenter);
 
             GameState state = bootstrapper.WeekControlPanel.CurrentState;
             ProvinceState selectedPort = null;
@@ -150,8 +196,13 @@ namespace PoxAndCrown.Tests.PlayMode
             Assert.IsFalse(string.IsNullOrWhiteSpace(bChoice.NextCardId));
 
             Assert.IsTrue(bootstrapper.WeekControlPanel.SelectEventChoice("B"));
+            bootstrapper.HudPresenter.RefreshForTests();
+            yield return null;
+
             Assert.IsFalse(state.EventState.IsAwaitingChoice);
             Assert.AreEqual(bChoice.NextCardId, state.EventState.ActiveCardId);
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentEventStatusText"), Does.Contain("대기 없음"));
+            Assert.That(ReadHudText(bootstrapper.HudPresenter, "CurrentWeekOutcomeText"), Does.Contain("대기 이벤트: 없음"));
 
             Assert.IsTrue(bootstrapper.WeekControlPanel.NextWeek());
             Assert.IsTrue(state.EventState.IsAwaitingChoice);
@@ -184,6 +235,13 @@ namespace PoxAndCrown.Tests.PlayMode
             }
 
             return null;
+        }
+
+        private static string ReadHudText(RuntimeHudPresenter presenter, string propertyName)
+        {
+            PropertyInfo property = presenter.GetType().GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public);
+            Assert.IsNotNull(property, $"{propertyName} 공개 프로퍼티가 필요합니다.");
+            return property.GetValue(presenter) as string ?? string.Empty;
         }
     }
 }
